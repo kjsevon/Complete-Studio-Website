@@ -62,10 +62,4 @@ footer { opacity: 1; color: #888; padding: 36px 24px; letter-spacing: .14em; fon
   .reveal, .reveal-up { opacity: 1; transform: none; transition: none; }
 }
 
-/* Keep the animated border inside the mobile scroll container. */
-#nav-pill::before { top: 0; bottom: 0; }
 .form-group input::placeholder, .form-group textarea::placeholder { color: #888; opacity: 1; }
-
-/* Menu selection uses gray only, including hover and active states. */
-#nav-pill a, #nav-pill a:hover, #nav-pill a:active, #nav-pill a[aria-current="page"] { text-decoration: none; }
-#nav-pill a[aria-current="page"] { color: #808080; opacity: 1; }

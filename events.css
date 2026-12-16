@@ -35,10 +35,6 @@
   max-width: none;
 }
 
-.nav-active {
-  opacity: 0.5;
-}
-
 @media (max-width: 600px) {
   #spray-day {
     padding-top: 100px;

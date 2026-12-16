@@ -4,6 +4,13 @@
   padding: 0;
 }
 
+@font-face {
+  font-family: 'Jost';
+  src: url(tour/jost.woff2) format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root {
   --black: #000000;
   --white: #ffffff;
@@ -34,7 +41,7 @@ body::after {
   width: calc(100% + 400px);
   height: calc(100% + 400px);
   pointer-events: none;
-  z-index: 9999;
+  z-index: 99; /* Keep the grain behind the navigation. */
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
   background-size: 200px 200px;
   opacity: 0.045;
@@ -63,35 +70,36 @@ body::after {
   min-height: var(--nav-height); width: max-content; max-width: calc(100% - 32px);
   padding: 0 32px; display: grid; grid-template-columns: 1fr auto 1fr;
   align-items: center; column-gap: 32px;
+  font: 400 12px/1.3 var(--font); letter-spacing: .14em;
+}
+#nav-pill a {
+  color: var(--white); text-decoration: none; touch-action: manipulation;
+  transition: none;
 }
 .nav-logo { grid-column: 2; grid-row: 1; display: flex; align-items: center; justify-content: center; min-height: 54px; }
 .nav-logo img { height: 28px; width: auto; display: block; }
 .nav-links { display: flex; align-items: center; gap: 28px; white-space: nowrap; }
 .nav-left { grid-column: 1; grid-row: 1; justify-content: flex-end; }
 .nav-right { grid-column: 3; grid-row: 1; justify-content: flex-start; }
-#nav-pill .nav-links a, .nav-toggle {
-  font-family: var(--font); font-size: 12px; font-weight: 400; letter-spacing: .14em;
-  color: var(--white); text-decoration: none; text-transform: uppercase;
+#nav-pill .nav-links a {
+  text-transform: uppercase;
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px;
 }
 #nav-pill .nav-links a:hover { opacity: .65; }
-#nav-pill .nav-links a[aria-current="page"] { color: #808080; opacity: 1; text-decoration: none; }
-#nav-pill a:focus-visible, .nav-toggle:focus-visible { outline: 2px solid white; outline-offset: 3px; border-radius: 4px; }
-.nav-toggle { background: transparent; border: 0; cursor: pointer; padding: 0 4px; }
-.nav-toggle[hidden] { display: none; }
+#nav-pill .nav-links a[aria-current="page"] { color: #808080; opacity: 1; }
+#nav-pill a:focus-visible { outline: 2px solid white; outline-offset: 3px; border-radius: 4px; }
 /* Animate the shell independently so the logo and text never stretch. */
 #nav-pill::before {
-  content: ""; position: absolute; inset: -1px; z-index: -1;
+  content: ""; position: absolute; inset: 0 -1px; z-index: -1;
   background: var(--black); border: 1px solid var(--white);
   border-radius: inherit; pointer-events: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   #nav-pill::before { animation: nav-expand .7s cubic-bezier(.77, 0, .18, 1) .25s both; }
-  #nav-pill .nav-links, #nav-pill .nav-toggle {
+  #nav-pill .nav-links {
     animation: nav-reveal .35s ease .7s both;
   }
-  #nav-pill:focus-within::before, #nav-pill:focus-within .nav-links,
-  #nav-pill:focus-within .nav-toggle { animation: none; }
+  #nav-pill:focus-within::before, #nav-pill:focus-within .nav-links { animation: none; }
   @keyframes nav-expand {
     from { left: calc(50% - 82px); right: calc(50% - 82px); }
     to { left: -1px; right: -1px; }
