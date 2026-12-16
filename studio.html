@@ -1,20 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Studio — Complete</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=direct-nav2" />
-  <link rel="stylesheet" href="studio.css" />
-  
-  <link rel="stylesheet" href="refinements.css?v=undo1" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="logos/Complete_logo.svg" type="image/svg+xml">
+  <title>Complete Studio — Downtown Los Angeles</title>
+  <meta name="description" content="Explore Complete Studio in Downtown Los Angeles. Walk the studio, basketball court and mural-lined yard in 3D and plan your next session.">
+  <meta name="theme-color" content="#101010">
+  <link rel="preload" href="tour/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=direct-nav2">
+  <link rel="stylesheet" href="studio.css?v=plan1">
+  <script src="tour/viewer.js?v=plan1" defer></script>
+  <script src="studio.js?v=plan1" defer></script>
 </head>
 <body>
-
-  <!-- NAV -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="walk" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 13 2-4 5-2 4 5 4 1m-8-6-2 7 5 3 1 5M10 14l-2 4-4 3"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1.5 6"/></symbol>
+    <symbol id="blueprint" viewBox="0 0 24 24"><path d="M9 21H3V3h18v18h-7M3 13h10M10 3v10m6-4h5"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 4-8 12Q4 14 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+  </svg>
   <nav id="nav-pill" aria-label="Main navigation">
     <div class="nav-links nav-left" id="nav-left">
       <a href="events.html">Events</a>
@@ -28,31 +38,55 @@
       <a href="community.html">Community</a>
     </div>
   </nav>
-
-  <!-- STUDIO HEADER -->
-  <section id="studio-header">
-    <span class="section-label">The Studio · Downtown Los Angeles</span>
-    <h1 class="studio-title">Complete Studio</h1>
-  </section>
-
-  <!-- PHOTO STRIP -->
-  <div id="studio-strip">
-    <div class="strip-item"><img src="optimized/012A1100-960.jpg" srcset="optimized/012A1100-480.jpg 480w, optimized/012A1100-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_6816-960.jpg" srcset="optimized/IMG_6816-480.jpg 480w, optimized/IMG_6816-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_6822-960.jpg" srcset="optimized/IMG_6822-480.jpg 480w, optimized/IMG_6822-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_6828-960.jpg" srcset="optimized/IMG_6828-480.jpg 480w, optimized/IMG_6828-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_8448-960.jpg" srcset="optimized/IMG_8448-480.jpg 480w, optimized/IMG_8448-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_8781-960.jpg" srcset="optimized/IMG_8781-480.jpg 480w, optimized/IMG_8781-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_8783-960.jpg" srcset="optimized/IMG_8783-480.jpg 480w, optimized/IMG_8783-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-    <div class="strip-item"><img src="optimized/IMG_9101-960.jpg" srcset="optimized/IMG_9101-480.jpg 480w, optimized/IMG_9101-960.jpg 960w" sizes="(max-width: 600px) 80vw, 480px" alt="Complete Studio" loading="lazy" decoding="async" width="960" height="640" /></div>
-  </div>
-
-  <!-- BOOKING FORM -->
-  <section id="booking">
-    <div class="section-inner">
-      <span class="section-label">Book the Space</span>
-      <h2>Make something here.</h2>
-      <form class="booking-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+  <main>
+    <section id="gallery" aria-label="Studio photos" aria-roledescription="carousel">
+      <img id="photo" src="tour/yard.webp" fetchpriority="high" alt="String lights above the illuminated Complete mural in the yard" width="2000" height="1333">
+      <button class="round enlarge" aria-label="View full photo"><svg><use href="#expand"/></svg></button>
+      <div class="hero-copy">
+        <div class="kicker"><svg><use href="#pin"/></svg>Downtown Los Angeles</div>
+        <h1><img src="logos/complete-studio-logo.svg" alt="Complete Studio" width="2080" height="883" /></h1>
+        <div class="actions">
+          <button class="pill primary" data-tour="overview"><svg><use href="#cube"/></svg>Virtual tour</button>
+          <a href="#booking" class="pill">Book the space <svg class="down"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <div class="photo-controls">
+        <span class="counter" aria-live="polite"><span id="number">01</span><i></i>08</span>
+        <button class="round prev" aria-label="Previous photo"><svg class="back"><use href="#arrow"/></svg></button>
+        <button class="round next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section id="explore" aria-labelledby="explore-title">
+      <div class="plan-info">
+        <div class="kicker"><span class="dot"></span>Interactive floor plan</div>
+        <h2 id="explore-title">Step inside</h2>
+        <p>Take a look from above or pick a spot to start walking.</p>
+        <div class="rooms">
+          <button data-tour="0"><span>01</span> Photo studio <svg><use href="#arrow"/></svg></button>
+          <button data-tour="2"><span>02</span> Basketball court <svg><use href="#arrow"/></svg></button>
+          <button data-tour="3"><span>03</span> Covered yard <svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="floor">
+        <button class="model" data-tour="overview" aria-label="Open full 3D floor plan">
+          <img src="tour/plan.webp" width="2050" height="1230" loading="lazy" alt="Cutaway of Complete Studio with the photo studio on the left, court in the center and covered yard on the right">
+        </button>
+        <button class="marker" data-tour="0" aria-label="Enter the photo studio">01</button>
+        <button class="marker" data-tour="2" aria-label="Enter the court">02</button>
+        <button class="marker" data-tour="3" aria-label="Enter the yard">03</button>
+        <div class="actions">
+          <button class="pill dark" data-tour="overview"><svg><use href="#expand"/></svg>Open 3D view</button>
+          <button class="pill primary" data-plan aria-haspopup="dialog"><svg><use href="#blueprint"/></svg>Floor plan</button>
+        </div>
+      </div>
+    </section>
+    <section id="booking" aria-labelledby="booking-title">
+      <div>
+        <div class="kicker"><span class="dot"></span>Book the space</div>
+        <h2 id="booking-title">Make something here.</h2>
+      </div>
+      <form class="booking-form">
+        <p class="notice">Copy your request to share with the studio. This form won’t send it or reserve a date.</p>
         <div class="form-row">
           <div class="form-group">
             <label for="name">Name</label>
@@ -88,16 +122,84 @@
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..."></textarea>
         </div>
-        <button type="submit" class="btn">Send Request</button>
+        <button disabled type="submit" class="pill primary">Copy booking request</button><output aria-live="polite"></output>
       </form>
+    </section>
+  </main>
+  <footer><span>© 2026 Complete Studio. Los Angeles.</span><a href="#gallery">Back to top ↑</a></footer>
+  <dialog id="lightbox" aria-label="Full photo">
+    <img alt="">
+    <button class="round close" aria-label="Close photo"><svg><use href="#x"/></svg></button>
+    <button class="round prev" aria-label="Previous photo"><svg class="back"><use href="#arrow"/></svg></button>
+    <button class="round next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
+  </dialog>
+  <dialog id="tour" aria-label="Virtual studio tour" data-mode="overview">
+    <canvas tabindex="0" aria-label="3D view. Drag to look around. Use plus and minus to zoom. Walk with WASD or the arrow keys."></canvas>
+    <div class="mode panel">
+      <button data-view="overview"><svg><use href="#cube"/></svg>Overview</button>
+      <button data-view="walk"><svg><use href="#walk"/></svg>Walk</button>
+      <button data-plan aria-haspopup="dialog" aria-label="Floor plan"><svg><use href="#blueprint"/></svg>Plan</button>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 Complete Studio. Los Angeles.</span>
-  </footer>
-
-  <script src="studio.js?v=nav2"></script>
+    <button class="round close" aria-label="Exit tour" autofocus><svg><use href="#x"/></svg></button>
+    <div id="pins">
+      <button data-stop="0">Studio</button>
+      <button data-stop="2">Court</button>
+      <button data-stop="3">Yard</button>
+    </div>
+    <div class="zoom panel">
+      <button id="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+      <button id="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button id="reset-view" aria-label="Reset view" title="Reset view (R)"><svg><use href="#reset"/></svg></button>
+    </div>
+    <button id="locator" aria-label="Your position. Return to overview" title="Return to overview">
+      <svg viewBox="-1 -1 39 14" aria-hidden="true">
+        <path fill="#ffffff24" d="M0 4.3H6.76V.2H13.36V1.1H36.47V12H0Z"/>
+        <path d="M1.2 4.3v3H0M1.2 6.1h2M6.76 3v1.3H0M10.99 3H6.76M12.1 3h1.26M13.36 1.1v7.65h2.85m1.1 0h1.18V12m0-10.9v6.43"/>
+        <g id="direction">
+          <circle r="1.55" fill="#ff5929" stroke="#111" stroke-width=".23"/>
+          <path d="m2.7 0-2-1.5v3Z" fill="#ff5929" stroke="#ff5929" stroke-width=".18"/>
+          <circle r=".68" fill="#fff" stroke="none"/>
+        </g>
+      </svg>
+    </button>
+    <div id="pad" aria-label="Slide to walk"><i></i></div>
+    <div class="bottom">
+      <p id="hint"></p>
+      <div id="stops" class="panel" aria-label="Start walking here">
+        <button data-stop="0">Studio</button><button data-stop="1">Passage</button>
+        <button data-stop="2">Court</button><button data-stop="3">Yard</button><button data-stop="4">Murals</button>
+      </div>
+    </div>
+    <div id="loading" role="status">Opening the studio…</div>
+  </dialog>
+  <dialog id="measurements" aria-labelledby="plan-title">
+    <header class="plan-header">
+      <h2 id="plan-title">Floor plan</h2>
+      <a class="pill dark" href="tour/Complete-Studio-Plan.pdf" download="Complete-Studio-Plan.pdf" aria-label="Download floor plan PDF"><svg><use href="#save"/></svg><span>Download </span>PDF</a>
+      <button class="round close" aria-label="Close floor plan" autofocus><svg><use href="#x"/></svg></button>
+    </header>
+    <div class="plan-scroll" tabindex="0" aria-label="Scaled studio layout. Use plus or minus to zoom, then drag or use arrow keys to pan." role="region">
+      <picture>
+        <source media="(orientation: landscape)" srcset="tour/floor-plan-wide.svg">
+        <img src="tour/floor-plan.svg" alt="Front and garage doors open into the main studio with storage, sink and bathroom. The court and walkway lead to the covered rear yard and side passage." draggable="false">
+      </picture>
+    </div>
+    <div class="plan-tools">
+      <button class="toggle-sizes" aria-controls="sizes" aria-expanded="false">Measurements <svg><use href="#arrow"/></svg></button>
+      <div class="panel">
+        <button id="smaller" aria-label="Zoom out of floor plan">−</button>
+        <button id="fit" aria-label="Fit whole floor plan">Fit</button>
+        <button id="larger" aria-label="Zoom into floor plan">+</button>
+      </div>
+    </div>
+    <div id="sizes">
+      <div class="plan-rooms">
+        <button data-room="0"><span>01</span><strong>Photo studio</strong><small>43′10″ deep · 25′3″ to 29′8″ wide<br>12′2″ ceiling · 9′ × 21′8″ storage</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
+        <button data-room="2"><span>02</span><strong>Basketball court</strong><small>25′ wide × 16′10″ deep<br>10′8″ walkway to the yard</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
+        <button data-room="3"><span>03</span><strong>Covered yard</strong><small>32′ wide × 59′ deep<br>3′10″ side passage</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
+      </div>
+      <p>* The plan uses the remaining depth and width for the two marked dimensions. The original sketch shows 22′10″ and 4′8″. Right edges are assumed to align. Fixtures, partitions near the sink and doors are approximate.</p>
+    </div>
+  </dialog>
 </body>
 </html>
