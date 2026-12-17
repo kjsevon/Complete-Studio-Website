@@ -1,12 +1,13 @@
-// Dedicated reader for the embedded, unlit, indexed geometry in studio.glb.
-async function createTour(tour) {
- const $ = selector => tour.querySelector(selector);
- const c = $('canvas'), pad = $('#pad');
+// The small cutaway and full walkthrough use the same unlit GLB renderer.
+async function loadStudioModel(c, preview = false) {
  const gl = c.getContext('webgl2',{alpha:true, antialias:true});
  if(!gl) throw Error('WebGL 2 is unavailable');
- const res = await fetch('tour/studio.glb');
+ const res = await fetch(preview ? 'tour/orbit.bin' : 'tour/studio.glb');
  if(!res.ok) throw Error('Could not load studio model');
- const data = await res.arrayBuffer();
+ // orbit.bin is a gzipped, simplified GLB with the roof and close walls removed.
+ const data = preview
+   ? await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+   : await res.arrayBuffer();
  const size=new DataView(data).getUint32(12,true), model=JSON.parse(new TextDecoder().decode(new Uint8Array(data,20,size)));
  function view(i){let v=model.bufferViews[i];return new Uint8Array(data,28+size+v.byteOffset,v.byteLength)}
  const prog=gl.createProgram();
@@ -39,10 +40,62 @@ async function createTour(tour) {
   return {name:m.name,vao,t:texture&&tex[texture.index],a:bind(p.indices,-1)}
  });
  gl.enable(gl.DEPTH_TEST);gl.clearColor(.7,.81,.91,1);
- const stops=[[-3.03,1.62,.21,-.052],[-1.52,11.95,.12,-.06],[-3.88,16.35,1.62,.088],[-1.16,19.35,.57,.034],[-7.35,22.85,-.58,.055]];
-
  // Floor coordinates are metres. Exclude the ceiling, overhead rig and close walls in overview.
  const cutaway = new Set(['overhead','ceiling','rigging','trusses','rib','supports','facade','wall','hall','rose','artE','tag']);
+ function orient(overview,sn,cs,sp,cp) {
+  gl.uniform1i(u.mapView,overview);
+  gl.uniform3f(u.forward,-sn*cp,sp,-cs*cp);
+  gl.uniform3f(u.right,cs,0,-sn);
+  gl.uniform3f(u.up,sn*sp,cp,cs*sp);
+ }
+ function draw(overview) {
+  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  for(const {name,vao,t,a} of draws){
+   if(overview&&!preview&&cutaway.has(name))continue;
+   gl.bindVertexArray(vao);gl.uniform1i(u.mapped,!!t);
+   gl.bindTexture(gl.TEXTURE_2D,t||tex[0]);gl.drawElements(gl.TRIANGLES,a.count,a.componentType,0)
+  }
+ }
+ return {gl,u,orient,draw};
+}
+
+// Match the still image's orthographic camera, then move the camera and
+// reproject room coordinates together so that the buttons stay on the floor.
+async function createStudioPreview(canvas, pins) {
+ const {gl,u,orient,draw} = await loadStudioModel(canvas, true);
+ const points = [[-5.7,8.8],[-7.85,16],[-5.85,28.45]];
+ gl.clearColor(0,0,0,0);
+ return function render(turn,tilt) {
+  const width = Math.round(Math.min(1750, canvas.clientWidth * Math.min(devicePixelRatio, 2)));
+  if (!width) return;
+  if (canvas.width !== width || canvas.height !== Math.round(width*.6)) {
+   canvas.width = width;
+   canvas.height = Math.round(width*.6);
+   gl.viewport(0,0,width,canvas.height);
+  }
+  const yaw = 1.206 + turn, pitch = -.807 - turn*.34 + tilt;
+  const sn=Math.sin(yaw), cs=Math.cos(yaw), sp=Math.sin(pitch), cp=Math.cos(pitch);
+  // Give the far corner more room at steeper angles.
+  const extra = Math.max(0,-turn);
+  const height = 1.7 + 4*extra, span = 42.6 + 15*extra;
+  orient(true,sn,cs,sp,cp);
+  gl.uniform3f(u.eye,-5.5,height,-18.18);
+  gl.uniform2f(u.lens,2/span,2/(span*.6));
+  draw(true);
+  pins.forEach((pin,i) => {
+   const x=points[i][0]+5.5, y=points[i][1]-18.18;
+   pin.style.left = (50 + 100*(x*cs+y*sn)/span) + '%';
+   pin.style.top = (50 - 100*((sn*x-cs*y)*sp+(.35-height)*cp)/(span*.6)) + '%';
+  });
+ };
+}
+
+async function createTour(tour) {
+ const $ = selector => tour.querySelector(selector);
+ const c = $('canvas'), pad = $('#pad');
+ const {gl,u,orient,draw} = await loadStudioModel(c);
+ const stops=[[-3.03,1.62,.21,-.052],[-1.52,11.95,.12,-.06],[-3.88,16.35,1.62,.088],[-1.16,19.35,.57,.034],[-7.35,22.85,-.58,.055]];
+
  const pins = [...tour.querySelectorAll('#pins button')];
  const rooms = [...tour.querySelectorAll('#stops button')];
  const modes = [...tour.querySelectorAll('[data-view]')];
@@ -131,10 +184,7 @@ async function createTour(tour) {
    mark(y<13.36?0:y<18.5?(x< -3.25?2:1):y<22.4?3:4);schedule()
   }
   const w=c.clientWidth,h=c.clientHeight,aspect=w/h;
-  gl.uniform1i(u.mapView,overview);
-  gl.uniform3f(u.forward,-sn*cp,sp,-cs*cp);
-  gl.uniform3f(u.right,cs,0,-sn);
-  gl.uniform3f(u.up,sn*sp,cp,cs*sp);
+  orient(overview,sn,cs,sp,cp);
   if(overview){
    // Fit the rotated bounds into the clear space between the view controls.
    const wide=12.4*Math.abs(cs)+37.4*Math.abs(sn);
@@ -160,12 +210,7 @@ async function createTour(tour) {
    gl.clearColor(.7,.81,.91,1);gl.uniform3f(u.eye,x,1.625,-y);
    gl.uniform2f(u.lens,focal/aspect,focal);
   }
-  gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
-  for(const {name,vao,t,a} of draws){
-   if(overview&&cutaway.has(name))continue;
-   gl.bindVertexArray(vao);gl.uniform1i(u.mapped,!!t);
-   gl.bindTexture(gl.TEXTURE_2D,t||tex[0]);gl.drawElements(gl.TRIANGLES,a.count,a.componentType,0)
-  }
+  draw(overview);
  }
  $('#locator').onclick=()=>show('overview',true);
  modes.forEach(btn=>btn.onclick=()=>{

@@ -65,6 +65,87 @@
     for (const ev of ['mouseenter','focus']) b.addEventListener(ev,()=>highlight(true));
     for (const ev of ['mouseleave','blur']) b.addEventListener(ev,()=>highlight(false));
   });
+  // Leave the poster and its room links usable until the first 3D frame is ready.
+  function setupPreview() {
+    if (!window.WebGL2RenderingContext || !window.DecompressionStream ||
+        navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)) return;
+
+    const floor = $('.floor'), model = $('.model'), canvas = model.querySelector('canvas');
+    const pins = [...floor.querySelectorAll('.marker')], toggle = floor.querySelector('.spin');
+    const hover = matchMedia('(hover: hover)');
+    let visible = false, paused = false, loading = false, render;
+    let frame = 0, last = 0, phase = 0, turn = 0, tilt = 0, pointer = null;
+    const active = () => visible && !document.hidden && !reduced.matches && !document.querySelector('dialog[open]');
+    function poster() {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+      model.classList.remove('ready');
+      toggle.hidden = true;
+      pins.forEach(pin => { pin.style.left = ''; pin.style.top = ''; });
+    }
+    function sync() {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+      if (reduced.matches) return poster();
+      if (!active()) return;
+      if (!render && !loading) {
+        loading = true;
+        model.querySelector('img').decode().catch(() => {}).then(() => createStudioPreview(canvas,pins))
+          .then(draw => { render = draw; sync(); })
+          .catch(poster);
+      }
+      if (render) frame = requestAnimationFrame(tick);
+    }
+    function tick(time) {
+      frame = 0;
+      if (last && time-last < 30) { frame = requestAnimationFrame(tick); return; }
+      const dt = last ? Math.min(.07,(time-last)/1000) : 1/60;
+      last = time;
+      const hold = paused || pins.some(pin => pin.matches(':focus-visible,:active') ||
+        (hover.matches && pin.matches(':hover')));
+      if (!hold) {
+        if (!pointer) phase += dt * .39;
+        const yaw = pointer ? pointer.x * .21 : .185 * Math.sin(phase);
+        const pitch = pointer ? pointer.y * .115 : 0;
+        const ease = 1 - Math.exp(-dt * (pointer ? 6 : 3));
+        turn += (yaw-turn) * ease;
+        tilt += (pitch-tilt) * ease;
+        if (!pointer || Math.abs(yaw-turn)+Math.abs(pitch-tilt) > .0002)
+          frame = requestAnimationFrame(tick);
+      }
+      render(turn, tilt);
+      model.classList.add('ready');
+      toggle.hidden = false;
+    }
+    toggle.onclick = () => {
+      paused = !paused;
+      pointer = null;
+      toggle.classList.toggle('paused',paused);
+      toggle.title = paused ? 'Resume 3D rotation' : 'Pause 3D rotation';
+      toggle.setAttribute('aria-label',toggle.title);
+      sync();
+    };
+    floor.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse' || paused || !render || reduced.matches || !model.contains(e.target)) return;
+      const box = floor.getBoundingClientRect();
+      pointer = { x:2*(e.clientX-box.left)/box.width-1, y:2*(e.clientY-box.top)/box.height-1 };
+      if (!frame) sync();
+    });
+    floor.addEventListener('pointerleave', () => { pointer = null; sync(); });
+    pins.forEach(pin => {
+      for (const event of ['pointerenter','pointerleave','focus','blur']) pin.addEventListener(event,sync);
+    });
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); render = null; poster(); });
+    canvas.addEventListener('webglcontextrestored', () => { loading = false; sync(); });
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(floor);
+    new ResizeObserver(sync).observe(floor);
+    const dialogs = new MutationObserver(sync);
+    document.querySelectorAll('dialog').forEach(d => dialogs.observe(d,{attributes:true,attributeFilter:['open']}));
+    document.addEventListener('visibilitychange',sync);
+    reduced.addEventListener('change',sync);
+  }
+  setupPreview();
+
   let viewer, request = 0;
   async function openTour(where) {
       const id = ++request;
