@@ -1,18 +1,18 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Experiences — Complete</title>
+  <meta name="description" content="Experience Spray Day in Los Angeles, book a graffiti workshop, bring a graffiti wall to your event or catch live music and dance at Complete Studio.">
+  <meta name="theme-color" content="#0c0b0c">
+  <link rel="icon" href="logos/Complete_logo.svg" type="image/svg+xml">
   <link rel="preload" href="tour/jost.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=nav4" />
-  <link rel="stylesheet" href="events.css?v=nav3" />
-  
-  <link rel="stylesheet" href="refinements.css?v=nav3" />
+  <link rel="preload" href="tour/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=nav4">
+  <link rel="stylesheet" href="events.css?v=recaps4">
 </head>
 <body>
-
-  <!-- NAV -->
   <nav id="nav-pill" aria-label="Main navigation">
     <div class="nav-links nav-left" id="nav-left">
       <a href="events.html" aria-current="page">Experiences</a>
@@ -26,35 +26,117 @@
       <a href="community.html">Community</a>
     </div>
   </nav>
-
-  <!-- SPRAY DAY -->
-  <section id="spray-day">
-    <div class="section-inner">
-      <span class="section-label">Flagship Experience</span>
-      <h2>Spray Day</h2>
-      <p>Live art. Live music. One space. Spray Day is Complete's signature event series — a recurring moment where artists, musicians, and the community converge to create something in real time. Each edition is different. The energy is always the same.</p>
-      <div class="video-grid">
-        <div class="video-item">
-          <video controls playsinline preload="none" poster="optimized/event-01.jpg?v=2" aria-label="Spray Day film 1"><source src="optimized/event-01.mp4" type="video/mp4" /></video>
-          <p class="video-label">Spray Day</p>
-        </div>
-        <div class="video-item">
-          <video controls playsinline preload="none" poster="optimized/event-02.jpg" aria-label="Spray Day film 2"><source src="optimized/event-02.mp4" type="video/mp4" /></video>
-          <p class="video-label">Spray Day — 09.27.24</p>
-        </div>
-        <div class="video-item">
-          <video controls playsinline preload="none" poster="optimized/event-03.jpg" aria-label="Spray Day film 3"><source src="optimized/event-03.mp4" type="video/mp4" /></video>
-          <p class="video-label">Spray Day — International Women's Day</p>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7q0-2 1.8-1L21 11q1.8 1 0 2L7.8 20.3q-1.8 1-1.8-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  </svg>
+  <main>
+    <h1 class="sr">Complete Experiences</h1>
+    <section id="spray-day" aria-labelledby="spray-title">
+      <div class="photos" role="group" aria-label="Spray Day photos">
+        <img class="current" fetchpriority="high" width="1192" height="1588" src="optimized/about-event-spray.avif" alt="A guest in a pink jacket holds out a spray can in front of the graffiti wall.">
+        <img aria-hidden="true" fetchpriority="low" width="1172" height="1588" src="optimized/about-event-wall.avif" alt="Two guests add their tags to the wall.">
+        <img aria-hidden="true" fetchpriority="low" width="1205" height="1588" src="optimized/about-event-guests.avif" alt="Friends pose together under blue lights at Spray Day.">
+      </div>
+      <div class="intro">
+        <div class="eyebrow"><span></span>Downtown Los Angeles</div>
+        <h2 id="spray-title"><img width="720" height="641" src="optimized/sprayday-logo.avif" alt="Spray Day"></h2>
+        <p>Spray Day is our flagship event series. While the DJ spins, grab a can and add your name to the wall.</p>
+        <div class="actions">
+          <a class="explore" href="#experiences">Explore more <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
+      <div class="photo-nav" hidden>
+        <span class="counter" aria-hidden="true"><span id="frame">01</span><span class="track"></span>03</span>
+        <span class="sr" id="photo-status" aria-live="polite"></span>
+        <button type="button" class="round prev" aria-label="Previous photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button type="button" class="round next" aria-label="Next photo"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+    </section>
+    <section class="films" id="films" aria-labelledby="films-title">
+      <div class="film-heading">
+        <h2 id="films-title" class="display">Recaps</h2>
+        <a class="text-link" href="https://www.instagram.com/spraydaydotcom/" target="_blank" rel="noopener noreferrer">Follow Spray Day <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="film-grid">
+        <a class="film" href="optimized/event-01.mp4">
+          <div class="poster"><img src="optimized/spray-day-paint.avif" width="270" height="360" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <time datetime="PT33S">0:33</time>
+          </div>
+          <h3>Inside Spray Day</h3>
+        </a>
+        <a class="film" href="optimized/event-02.mp4">
+          <div class="poster"><img src="optimized/event-02.jpg" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <time datetime="PT30S">0:30</time>
+          </div>
+          <h3>September 27, 2024</h3>
+        </a>
+        <a class="film" href="optimized/event-03.mp4">
+          <div class="poster"><img src="optimized/event-03.jpg" alt="">
+            <span class="play-icon"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            <time datetime="PT46S">0:46</time>
+          </div>
+          <h3>International Women’s Day</h3>
+        </a>
+      </div>
+    </section>
+    <section class="directory" id="experiences" aria-labelledby="brand-line">
+      <h2 id="brand-line">Complete is a creative brand <em>backed by experience.</em></h2>
+      <ul>
+        <li><a href="#workshops">Graffiti workshops <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="#activations">Spray Day activations <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        <li><a href="#performances">Live music &amp; dance <svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      </ul>
+    </section>
+    <section id="workshops" class="workshops" aria-labelledby="workshop-title">
+      <div class="session-images">
+        <img loading="lazy" src="optimized/workshop-group.jpg" data-session="group" alt="A group with spray cans in front of the mural they painted together at Complete Studio.">
+        <img loading="lazy" src="optimized/workshop-solo.avif" data-session="solo" alt="A workshop guest with a finished graffiti piece." hidden>
+        <img loading="lazy" src="optimized/workshop-couple.jpg" data-session="couple" alt="Two guests in front of the pink and blue lettering they painted together." hidden>
+      </div>
+      <div class="workshop-info">
+        <h2 id="workshop-title" class="display">Graffiti <br>workshops</h2>
+        <p>A graffiti artist will show you how to control the spray, shape your letters and paint your own piece at Complete Studio. Materials are included and beginners are welcome.</p>
+        <h3 id="book-session">Book a workshop</h3>
+        <ul class="booking-links" aria-labelledby="book-session">
+          <li><a data-session="solo" href="https://fareharbor.com/embeds/book/sprayday/items/645714/?full-items=yes&amp;flow=1428463" target="_blank" rel="noopener noreferrer"><span>Individuals</span><small>Open session</small><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a data-session="couple" href="https://fareharbor.com/embeds/book/sprayday/items/645720/?full-items=yes&amp;flow=1428463" target="_blank" rel="noopener noreferrer"><span>Couples</span><small>Private for two</small><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+          <li><a data-session="group" href="https://fareharbor.com/embeds/book/sprayday/items/645723/?full-items=yes&amp;flow=1428463" target="_blank" rel="noopener noreferrer"><span>Groups &amp; work teams</span><small>Private, up to 10</small><svg aria-hidden="true"><use href="#arrow"/></svg></a></li>
+        </ul>
+        <a class="text-link" href="https://sprayday.com/workshops/#sessions" target="_blank" rel="noopener noreferrer">Workshop details <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </section>
+    <div class="spotlights">
+      <section id="activations" aria-labelledby="activation-title">
+        <img loading="lazy" src="optimized/about-event-wall.avif" width="1172" height="1588" alt="Guests spray their own tags on the shared Spray Day wall.">
+        <h2 class="display" id="activation-title">Spray Day <br>activations</h2>
+        <p>Bring the Spray Day graffiti wall to your next event. Guests pick up a can and add their own tags, giving them a hands-on way to connect with your brand.</p>
+        <a class="text-link" href="https://sprayday.com/#contact" target="_blank" rel="noopener noreferrer">Plan an activation <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section id="performances" aria-labelledby="performance-title">
+        <img loading="lazy" src="optimized/IMG_9101-960.jpg" alt="An audience gathers around a performance under a spotlight at Complete Studio.">
+        <h2 class="display" id="performance-title">Live music <br>&amp; dance</h2>
+        <p>Catch live music and dance performances at Complete Studio in Downtown Los Angeles. Get up close to the artists as they take the floor.</p>
+        <a class="text-link" href="studio.html">Explore the studio <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
     </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <span>© 2026 Complete Studio. Los Angeles.</span>
-  </footer>
-
-  <script src="events.js?v=mobile-tap3"></script>
+  </main>
+  <footer>© 2026 Complete Studio. Los Angeles.</footer>
+  <dialog id="film-viewer" aria-labelledby="film-title">
+    <div class="player">
+      <button type="button" class="round close" aria-label="Close recap" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      <video playsinline controls preload="none"></video>
+      <div class="film-nav">
+        <button type="button" class="round prev" aria-label="Previous recap"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <h2 aria-live="polite" aria-atomic="true" id="film-title"><small></small><span></span></h2>
+        <button type="button" class="round next" aria-label="Next recap"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <p class="message" role="alert" hidden>Couldn’t load this video. <a href="">Open video</a></p>
+    </div>
+  </dialog>
+  <script src="events.js?v=recaps4"></script>
 </body>
 </html>

@@ -1,62 +1,100 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const videos = [...document.querySelectorAll('.video-item video')];
-  const mobile = matchMedia('(max-width: 600px)');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const ratios = new Map(videos.map(v => [v, 0]));
-  const pausedByUser = new Set();
-  let active = null;
-  const labels = new Map();
-  const soundButtons = new Map();
-  const autoplayAllowed = () => mobile.matches && !reduced.matches && !navigator.connection?.saveData;
-  videos.forEach(video => {
-    const label = video.getAttribute('aria-label') || 'event film';
-    labels.set(video, label);
-    const wrap = document.createElement('div'); wrap.className = 'event-video-wrap';
-    video.before(wrap); wrap.append(video);
-    video.controls = false; video.muted = true; video.tabIndex = 0; video.setAttribute('role', 'button');
-    const volume = document.createElement('button'); volume.type = 'button'; volume.className = 'event-volume';
-    const update = () => {
-      video.setAttribute('aria-label', mobile.matches ? `${video.paused ? 'Play' : 'Pause'} ${label}` : label);
-      if (mobile.matches) video.setAttribute('aria-pressed', String(!video.paused));
-      else video.removeAttribute('aria-pressed');
-      const muted = video.muted || video.volume === 0;
-      volume.setAttribute('aria-label', `${muted ? 'Unmute' : 'Mute'} ${label}`);
-      volume.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/>${muted ? '<path d="m16 9 6 6m0-6-6 6"/>' : '<path d="M15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>'}</svg><span>${muted ? 'Unmute' : 'Mute'}</span>`;
-    };
-    const togglePlayback = () => {
-      if (!mobile.matches) return;
-      if (video.paused) { pausedByUser.delete(video); video.play().catch(update); }
-      else { pausedByUser.add(video); video.pause(); }
-    };
-    video.addEventListener('click', togglePlayback);
-    video.addEventListener('keydown', e => { if (mobile.matches && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); togglePlayback(); } });
-    volume.addEventListener('click', () => { video.muted = !(video.muted || video.volume === 0); if (!video.muted && !video.volume) video.volume = 1; update(); });
-    video.addEventListener('play', () => { videos.forEach(other => { if (other !== video) other.pause(); }); update(); });
-    video.addEventListener('pause', update); video.addEventListener('volumechange', update);
-    soundButtons.set(video, volume);
-    wrap.append(volume); update();
-  });
-  const choose = () => {
-    if (document.hidden) { videos.forEach(v => v.pause()); return; }
-    if (!autoplayAllowed()) return;
-    const candidate = videos.reduce((best,v) => ratios.get(v) > (best ? ratios.get(best) : .2) ? v : best, null);
-    if (candidate !== active) { if (active) active.pause(); active = candidate; }
-    videos.forEach(v => { if (v !== active) v.pause(); });
-    if (active && active.paused && !pausedByUser.has(active)) active.play().catch(() => {});
-  };
-  const configure = () => {
-    videos.forEach(v => {
-      v.pause(); v.controls = !mobile.matches; v.loop = mobile.matches; v.muted = mobile.matches;
-      soundButtons.get(v).hidden = !mobile.matches;
-      if (mobile.matches) { v.tabIndex = 0; v.setAttribute('role', 'button'); v.setAttribute('aria-pressed', 'false'); v.setAttribute('aria-label', `Play ${labels.get(v)}`); }
-      else { v.removeAttribute('tabindex'); v.removeAttribute('role'); v.removeAttribute('aria-pressed'); v.setAttribute('aria-label', labels.get(v)); }
+(() => {
+  const gallery = document.querySelector('.photos');
+  const photos = [...gallery.querySelectorAll('img')];
+  const photoNav = document.querySelector('.photo-nav');
+  let photo = 0;
+  function stepPhoto(delta) {
+    photo = (photo + delta + photos.length) % photos.length;
+    photos.forEach((img, i) => {
+      img.classList.toggle('current', i === photo);
+      img.setAttribute('aria-hidden', String(i !== photo));
     });
-    active = null; choose();
-  };
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => { entries.forEach(e => ratios.set(e.target,e.intersectionRatio)); choose(); }, {threshold:Array.from({length:21},(_,i)=>i/20)});
-    videos.forEach(v => observer.observe(v));
+    photoNav.querySelector('#frame').textContent = String(photo + 1).padStart(2, '0');
+    photoNav.querySelector('.track').style.setProperty('--frame', photo);
+    document.querySelector('#photo-status').textContent =
+      'Photo ' + (photo + 1) + ' of ' + photos.length + '. ' + photos[photo].alt;
   }
-  mobile.addEventListener('change', configure); reduced.addEventListener('change', configure);
-  document.addEventListener('visibilitychange', choose); configure();
-});
+  function arrows(container, step) {
+    container.querySelector('.prev').addEventListener('click', () => step(-1));
+    container.querySelector('.next').addEventListener('click', () => step(1));
+    container.addEventListener('keydown', e => {
+      if (e.target.tagName !== 'BUTTON') return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        step(e.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+  }
+  photoNav.hidden = false;
+  arrows(photoNav, stepPhoto);
+  let start;
+  gallery.addEventListener('touchstart', e => {
+    start = e.touches.length === 1 ? e.touches[0] : null;
+  }, {passive:true});
+  gallery.addEventListener('touchend', e => {
+    if (!start) return;
+    const dx = start.clientX - e.changedTouches[0].clientX;
+    const dy = start.clientY - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) stepPhoto(Math.sign(dx));
+    start = null;
+  }, {passive:true});
+
+  // The rows remain direct booking links on touch devices and without JavaScript.
+  const sessions = document.querySelector('.booking-links');
+  const sessionPhotos = document.querySelectorAll('.session-images img');
+  function previewSession(session) {
+    for (const img of sessionPhotos) {
+      img.hidden = img.dataset.session !== session;
+    }
+  }
+  sessions.querySelectorAll('a').forEach(link => {
+    link.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') previewSession(link.dataset.session);
+    });
+    link.addEventListener('focus', () => previewSession(link.dataset.session));
+  });
+  sessions.addEventListener('pointerleave', () => previewSession(sessions.querySelector(':focus')?.dataset.session || 'group'));
+  sessions.addEventListener('focusout', e => {
+    if (!sessions.contains(e.relatedTarget)) previewSession('group');
+  });
+
+  // Keep the original vertical framing. Only request media after an explicit play action.
+  const viewer = document.querySelector('#film-viewer');
+  if (!viewer.showModal) return;
+  const films = [...document.querySelectorAll('.film')];
+  const video = viewer.querySelector('video');
+  const error = viewer.querySelector('.message');
+  let selected = 0;
+  function showFilm(index) {
+    selected = (index + films.length) % films.length;
+    const film = films[selected];
+    const title = film.querySelector('h3').textContent;
+    viewer.querySelector('#film-title small').textContent = 'Recap ' + (selected + 1) + ' of ' + films.length;
+    viewer.querySelector('#film-title span').textContent = title;
+    video.setAttribute('aria-label', 'Spray Day — ' + title);
+    error.hidden = true;
+    error.querySelector('a').href = film.href;
+    if (!viewer.open) viewer.showModal();
+    video.src = film.href;
+    video.play().catch(() => { /* Native controls remain available if playback requires another tap. */ });
+  }
+  for (const [index, link] of films.entries()) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', e => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      showFilm(index);
+    });
+  }
+  arrows(viewer, delta => showFilm(selected + delta));
+  video.addEventListener('error', () => { if (viewer.open && video.error) error.hidden = false; });
+  viewer.querySelector('.close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => {
+    if (viewer.open) return;
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+})();
