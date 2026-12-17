@@ -125,7 +125,7 @@ function notify(PDO $db,array $row,array $cfg,?string $token=null): bool {
     if ($row['price']!==null) $detail.="\nShoot price $".number_format((int)$row['price'])." USD";
     if ($token!==null) {
         $alert=sendNotice($cfg['recipient'],'New request '.$id,
-            "A new booking request is waiting for review.\n\n$detail\n\nOpen the private inbox to review the details.\nhttps://completestudio.com/studio-bookings.html");
+            "A new booking request is waiting for review.\n\n$detail\n\nOpen the private inbox to review the details.\nhttps://completestudio.com/studio-bookings");
         query($db,'UPDATE bookings SET alerted=? WHERE id=?',[(int)$alert,$id]);
     }
     $states=[
@@ -137,8 +137,8 @@ function notify(PDO $db,array $row,array $cfg,?string $token=null): bool {
       'cancelled'=>['Booking cancelled','This booking has been cancelled.']
     ];
     [$subject,$body]=$states[$row['status']];
-    $link=$token===null?'https://completestudio.com/studio.html#booking':
-        'https://completestudio.com/studio.html#booking/'.$token;
+    $link=$token===null?'https://completestudio.com/studio#booking':
+        'https://completestudio.com/studio#booking/'.$token;
     $ok=sendNotice($row['email'],$subject.' '.$id,"$body\n\n$detail\n\n$link\n\nComplete Studio | Downtown Los Angeles");
     query($db,'UPDATE bookings SET notified=? WHERE id=? AND status=?',[(int)$ok,$id,$row['status']]);
     return $ok;
@@ -173,7 +173,7 @@ try {
         $sent=sendNotice($cfg['recipient'],'Booking desk test '.$code,
             "Booking alerts for Complete Studio are connected to this inbox.\n\n".
             "This is a test. No space was reserved and no payment was taken.\n\n".
-            "Use your private access file to open the booking desk.\nhttps://completestudio.com/studio-bookings.html");
+            "Use your private access file to open the booking desk.\nhttps://completestudio.com/studio-bookings");
         respond(['ok'=>true,'notified'=>$sent,'code'=>$code]);
     }
     if ($action==='configure') {

@@ -1,5 +1,23 @@
 RewriteEngine On
 
+# Redirect old bookmarks, but never redirect the server's internal .html rewrites.
+# A redirect with no query or fragment keeps the original campaign and booking links.
+RewriteCond %{THE_REQUEST} \s/+index\.html[?\s]
+RewriteRule ^index\.html$ / [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(?:hq|lookbook)/index\.html[?\s]
+RewriteRule ^(hq|lookbook)/index\.html$ /$1/ [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(?:events|experiences)\.html[?\s]
+RewriteRule ^(?:events|experiences)\.html$ /experiences [R=301,L]
+
+RewriteCond %{THE_REQUEST} \s/+(?:studio|shop|community|studio-bookings)\.html[?\s]
+RewriteRule ^(studio|shop|community|studio-bookings)\.html$ /$1 [R=301,L]
+
+# Top-level pages use slashless URLs so relative assets resolve at the site root.
+RewriteRule ^(?:events/?|experiences/)$ /experiences [R=301,L]
+RewriteRule ^(studio|shop|community|studio-bookings)/$ /$1 [R=301,L]
+
 # Map only the site's page routes. Leave the booking API and static assets alone.
 RewriteRule ^experiences$ events.html [L]
 RewriteRule ^(studio|shop|community|studio-bookings)$ $1.html [L]
