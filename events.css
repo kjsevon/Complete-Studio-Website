@@ -16,11 +16,9 @@ svg{display:block;flex:none;width:21px;height:21px;stroke:currentColor;fill:none
 .photos img.current{opacity:1}
 .photos::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink),rgba(12,11,12,.86) 9%,rgba(12,11,12,.25) 30%,transparent 53%),linear-gradient(0deg,var(--ink),rgba(12,11,12,.37) 15%,transparent 33%,transparent 76%,rgba(12,11,12,.36))}
 .intro{width:clamp(360px,34vw,526px)}
-.eyebrow,.actions,.actions a,.photo-nav,.counter,.round,.play-icon,.film-nav{display:flex;align-items:center}
-.eyebrow,.actions,.counter,footer{font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
-.eyebrow{gap:12px;letter-spacing:.18em}
-.eyebrow span{width:30px;height:2px;background:var(--accent)}
-#spray-title{width:clamp(285px,min(30vw,40svh),460px);margin:-5.5% 0 15px -9%;line-height:1}
+.actions,.actions a,.photo-nav,.counter,.round,.play-icon,.film-nav{display:flex;align-items:center}
+.actions,.counter,footer{font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+#spray-title{width:clamp(285px,min(30vw,40svh),460px);margin:0 0 15px -9%;line-height:1}
 #spray-title img{display:block;width:100%;height:auto}
 .intro p{font-size:clamp(18px,1.4vw,23px);line-height:1.44;opacity:1;font-weight:350;max-width:23em;letter-spacing:0;text-wrap:balance}
 .actions{margin-top:20px;white-space:nowrap}
@@ -87,7 +85,6 @@ video{display:block;height:min(154vw,calc(100dvh - 96px));aspect-ratio:9/16;back
   }
   .photos::after{background:linear-gradient(0deg,var(--ink) 0%,rgba(12,11,12,.78) 9%,transparent 42%,transparent 76%,rgba(12,11,12,.44)),linear-gradient(37deg,#0c0b0cc7,transparent 47%)}
   .intro{width:auto;margin:clamp(-185px,-40vw,-135px) var(--edge) 0;pointer-events:none}
-  .eyebrow{display:none}
   .photos img:nth-child(3){top:28px;height:calc(100% - 28px);object-position:50% 28%;mask-image:linear-gradient(transparent,#000 54px)}
   #spray-title{width:clamp(198px,57vw,290px);margin:0 0 0 clamp(-32px,-6.7vw,-24px)}
   .intro p{max-width:27em;font-size:clamp(17px,4.6vw,20px);pointer-events:auto;margin-top:13px;text-wrap:balance}
