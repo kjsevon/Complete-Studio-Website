@@ -1,0 +1,5 @@
+RewriteEngine On
+
+# Map only the site's page routes. Leave the booking API and static assets alone.
+RewriteRule ^experiences$ events.html [L]
+RewriteRule ^(studio|shop|community|studio-bookings)$ $1.html [L]
