@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3240 1260" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#f3f1e9" role="img" aria-labelledby="title description">
 <title id="title">Complete Studio floor plan</title>
-<desc id="description">The front and garage doors lead into the main studio. Beyond the studio are the basketball court, the walkway to the outside and the covered rear yard.</desc>
+<desc id="description">The front and garage doors lead into the main studio. Beyond the studio, The Court is open to the sky. A walkway leads to the covered yard.</desc>
 <defs>
   <g id="tick" stroke="#ff926b" stroke-width="3.4"><path d="M0 -13V13M-8 8L8 -8"/></g>
 </defs>
@@ -120,8 +120,7 @@
 <g transform="translate(745 2024) rotate(-90)">
 <circle cy="-79" r="35" fill="#ff622f"/>
 <text transform="translate(0 -79) rotate(0)" y="11.9" fill="#151413" font-size="34" font-weight="700">02</text>
-<text transform="translate(0 0.0) rotate(0)" y="15.4" fill="#f3f1e9" font-size="44" font-weight="700">BASKETBALL</text>
-<text transform="translate(0 50.599999999999994) rotate(0)" y="15.4" fill="#f3f1e9" font-size="44" font-weight="700">COURT</text>
+<text transform="translate(0 0.0) rotate(0)" y="15.4" fill="#f3f1e9" font-size="44" font-weight="700">THE COURT</text>
 </g>
 <text transform="translate(1150 1995) rotate(-90)" y="12.6" fill="#f3f1e9" font-size="36" font-weight="700">WALKWAY</text>
 <text transform="translate(1195 1995) rotate(-90)" y="12.6" fill="#f3f1e9" font-size="36" font-weight="700">TO OUTSIDE</text>

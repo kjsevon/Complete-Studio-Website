@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" href="logos/Complete_logo.svg" type="image/svg+xml">
   <title>Complete Studio — Downtown Los Angeles</title>
-  <meta name="description" content="Explore Complete Studio in Downtown Los Angeles. Walk the studio, basketball court and mural-lined yard in 3D and plan your next session.">
+  <meta name="description" content="Visit Complete Studio in Downtown Los Angeles. Explore the photo studio, The Court, and the covered yard in 3D and plan your next session.">
   <meta name="theme-color" content="#101010">
   <link rel="preload" href="tour/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="tour/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=nav4">
-  <link rel="stylesheet" href="studio.css?v=book1">
+  <link rel="stylesheet" href="studio.css?v=court1">
   <link rel="stylesheet" href="booking.css?v=book1">
   <script src="tour/viewer.js?v=orbit1" defer></script>
   <script src="studio.js?v=book1" defer></script>
-  <script src="booking.js?v=book2" defer></script>
+  <script src="booking.js?v=book3" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -55,11 +55,11 @@
       </div>
       <div class="floor">
         <button class="model" data-tour="overview" aria-label="Open full 3D floor plan">
-          <img src="tour/plan.webp" width="2050" height="1230" fetchpriority="high" alt="Cutaway of Complete Studio with the photo studio on the left, court in the center and covered yard on the right">
+          <img src="tour/plan.webp" width="2050" height="1230" fetchpriority="high" alt="Cutaway of Complete Studio with the photo studio on the left, The Court in the center, and the covered yard on the right">
           <canvas aria-hidden="true"></canvas>
         </button>
         <button class="marker" data-tour="0" aria-label="Enter the photo studio">01</button>
-        <button class="marker" data-tour="2" aria-label="Enter the basketball court">02</button>
+        <button class="marker" data-tour="2" aria-label="Enter The Court">02</button>
         <button class="marker" data-tour="3" aria-label="Enter the covered yard">03</button>
         <button class="spin round dark" hidden aria-label="Pause 3D rotation" title="Pause 3D rotation">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8Z"/></svg>
@@ -73,7 +73,7 @@
         <div class="kicker"><span class="dot"></span>Interactive floor plan</div>
         <div class="rooms">
           <button data-tour="0"><span>01</span> Photo studio <svg><use href="#arrow"/></svg></button>
-          <button data-tour="2"><span>02</span> Basketball court <svg><use href="#arrow"/></svg></button>
+          <button data-tour="2"><span>02</span> The Court <svg><use href="#arrow"/></svg></button>
           <button data-tour="3"><span>03</span> Covered yard <svg><use href="#arrow"/></svg></button>
         </div>
         <button class="dimensions pill dark" data-plan aria-haspopup="dialog" aria-label="View floor plan with dimensions"><svg><use href="#blueprint"/></svg>Dimensions</button>
@@ -106,7 +106,7 @@
           <div class="cs-heading">
             <div class="cs-micro cs-location"><svg aria-hidden="true"><use href="#pin"/></svg>Downtown Los Angeles</div>
             <h2 id="booking-title">Book the space<span>.</span></h2>
-            <p>Private access to the photo studio, basketball court and covered yard.</p>
+            <p>Private access to the photo studio, The Court, and the covered yard.</p>
           </div>
         </header>
         <div class="cs-inner">
@@ -229,7 +229,7 @@
     <button class="round close" aria-label="Exit tour" autofocus><svg><use href="#x"/></svg></button>
     <div id="pins">
       <button data-stop="0">Studio</button>
-      <button data-stop="2">Court</button>
+      <button data-stop="2">The Court</button>
       <button data-stop="3">Yard</button>
     </div>
     <div class="zoom panel">
@@ -253,7 +253,7 @@
       <p id="hint"></p>
       <div id="stops" class="panel" aria-label="Start walking here">
         <button data-stop="0">Studio</button><button data-stop="1">Passage</button>
-        <button data-stop="2">Court</button><button data-stop="3">Yard</button><button data-stop="4">Murals</button>
+        <button data-stop="2">The Court</button><button data-stop="3">Yard</button><button data-stop="4">Murals</button>
       </div>
     </div>
     <div id="loading" role="status">Opening the studio…</div>
@@ -261,13 +261,13 @@
   <dialog id="measurements" aria-labelledby="plan-title">
     <header class="plan-header">
       <h2 id="plan-title">Floor plan</h2>
-      <a class="pill dark" href="tour/Complete-Studio-Plan.pdf" download="Complete-Studio-Plan.pdf" aria-label="Download floor plan PDF"><svg><use href="#save"/></svg><span>Download </span>PDF</a>
+      <a class="pill dark" href="tour/Complete-Studio-Plan.pdf?v=court1" download="Complete-Studio-Plan.pdf" aria-label="Download floor plan PDF"><svg><use href="#save"/></svg><span>Download </span>PDF</a>
       <button class="round close" aria-label="Close floor plan" autofocus><svg><use href="#x"/></svg></button>
     </header>
     <div class="plan-scroll" tabindex="0" aria-label="Scaled studio layout. Use plus or minus to zoom, then drag or use arrow keys to pan." role="region">
       <picture>
-        <source media="(orientation: landscape)" srcset="tour/floor-plan-wide.svg">
-        <img src="tour/floor-plan.svg" alt="Front and garage doors open into the main studio with storage, sink and bathroom. The court and walkway lead to the covered rear yard and side passage." draggable="false">
+        <source media="(orientation: landscape)" srcset="tour/floor-plan-wide.svg?v=court1">
+        <img src="tour/floor-plan.svg?v=court1" alt="Front and garage doors open into the main studio with storage, sink and bathroom. The Court is open to the sky. The walkway leads to the covered yard and side passage." draggable="false">
       </picture>
     </div>
     <div class="plan-tools">
@@ -281,7 +281,7 @@
     <div id="sizes">
       <div class="plan-rooms">
         <button data-room="0"><span>01</span><strong>Photo studio</strong><small>43′10″ deep · 25′3″ to 29′8″ wide<br>12′2″ ceiling · 9′ × 21′8″ storage</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
-        <button data-room="2"><span>02</span><strong>Basketball court</strong><small>25′ wide × 16′10″ deep<br>10′8″ walkway to the yard</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
+        <button data-room="2"><span>02</span><strong>The Court</strong><small>25′ wide × 16′10″ deep<br>10′8″ walkway to the yard</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
         <button data-room="3"><span>03</span><strong>Covered yard</strong><small>32′ wide × 59′ deep<br>3′10″ side passage</small><b>Walk in <svg><use href="#arrow"/></svg></b></button>
       </div>
       <p>* The plan uses the remaining depth and width for the two marked dimensions. The original sketch shows 22′10″ and 4′8″. Right edges are assumed to align. Fixtures, partitions near the sink and doors are approximate.</p>

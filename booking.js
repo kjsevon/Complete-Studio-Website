@@ -135,7 +135,7 @@
     table.replaceChildren();
     const details=payload();
     const rows=[
-      ['Complete Studio','Photo studio, basketball court and covered yard'],
+      ['Complete Studio','Photo studio, The Court, and the covered yard'],
       ['Date and time',displayDate(selected)+' · '+range(details.start,details.hours)],
       [isEvent()?'Experience':'Shoot',details.project+' · '+details.people+(details.people===1?' person':' people')],
       ['Contact',details.name+' · '+details.email]
