@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 3540 1260" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#f3f1e9" role="img" aria-labelledby="title description">
 <title id="title">Complete Studio floor plan</title>
-<desc id="description">The orange entrance arrow points to the front door beside the garage door. Both open into the main studio. Beyond the studio, The Court is open to the sky. A walkway leads to the covered yard.</desc>
+<desc id="description">The orange entrance arrow points to the front door beside the garage door. Both open into the main studio. One L-shaped area beside the restroom is marked with an X. Beyond the studio, The Court is open to the sky. A walkway leads to the covered yard.</desc>
 <defs>
   <g id="tick" stroke="#ff926b" stroke-width="3.4"><path d="M0 -13V13M-8 8L8 -8"/></g>
 </defs>
@@ -12,14 +12,13 @@
   <path fill="#383735" d="M421 1787H1046V2208H421Z"/>
   <path d="M346 2208H1312V3304H346Z"/>
   <path fill="#383735" d="M346 2208H571V2750H346Z"/>
-  <path fill="#171716" d="M346 2750H681V3304H346Z"/>
-  <path stroke="#989692" stroke-width="3" d="M383 2875L648 3266M383 3266L648 2875"/>
+  <path fill="#171716" d="M346 2750H681V3208H831V3304H346Z"/>
+  <path fill="none" stroke="#989692" stroke-width="3" d="M383 2792L644 3262M383 3262L644 2792"/>
   <path fill="#383735" d="M681 3129H831V3208H681Z M781 3067H831V3129H781Z M831 3208H931V3304H831Z"/>
   <circle cx="806" cy="3098" r="17" fill="none" stroke-width="4"/>
   <g stroke-width="3" fill="none">
     <ellipse cx="773" cy="3185" rx="19" ry="12"/><rect x="793" y="3170" width="18" height="30"/>
   </g>
-  <path fill="#171716" d="M681 3208H831V3304H681Z M690 3217L822 3295M690 3295L822 3217"/>
   <path stroke="#ff622f" stroke-width="10" d="M844 3304H919M1021 3304H1238"/>
 </g>
 <g transform="translate(417 251) rotate(0)">
@@ -70,21 +69,6 @@
 <path stroke="#ff926b" stroke-width="3" d="M0 0H268M398 0H666"/>
 <use href="#tick"/><use href="#tick" x="666"/>
 <text transform="translate(333.0 0) rotate(0)" y="15.4" fill="#ffa07c" font-size="44" font-weight="500">29′8″</text>
-</g>
-<g transform="translate(571 2699) rotate(0)">
-<path stroke="#ff926b" stroke-width="3" d="M0 0H8M102 0H110"/>
-<use href="#tick"/><use href="#tick" x="110"/>
-<text transform="translate(55.0 0) rotate(0)" y="10.8" fill="#ffa07c" font-size="31" font-weight="500">4′5″*</text>
-</g>
-<g transform="translate(375 2806) rotate(0)">
-<path stroke="#ff926b" stroke-width="3" d="M0 0H82M199 0H281"/>
-<use href="#tick"/><use href="#tick" x="281"/>
-<text transform="translate(140.5 0) rotate(0)" y="13.6" fill="#ffa07c" font-size="39" font-weight="500">13′3″</text>
-</g>
-<g transform="translate(270 2750) rotate(90)">
-<path stroke="#ff926b" stroke-width="3" d="M0 0H209M345 0H554"/>
-<use href="#tick"/><use href="#tick" x="554"/>
-<text transform="translate(277.0 0) rotate(-180)" y="14.0" fill="#ffa07c" font-size="40" font-weight="500">22′2″*</text>
 </g>
 <g transform="translate(760 2806) rotate(0)">
 <path stroke="#ff926b" stroke-width="3" d="M0 0H195M324 0H519"/>
