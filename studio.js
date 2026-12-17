@@ -237,28 +237,4 @@
   };
   pane.onlostpointercapture = e => touches.delete(e.pointerId);
   plan.addEventListener('close', () => touches.clear());
-
-  const form = $('.booking-form');
-  form.querySelector("button").disabled = false;
-  form.onsubmit = async e => {
-    e.preventDefault();
-    const lines = [...form.querySelectorAll('input,select,textarea')].map(input => {
-      const text = input.tagName === 'SELECT' ? input.selectedOptions[0].text : input.value;
-      return input.labels[0].textContent + ' — ' + text;
-    });
-    const summary = ['Complete Studio booking request', ...lines].join('\n');
-    const out = form.querySelector('output');
-    try {
-      await navigator.clipboard.writeText(summary);
-      out.textContent = 'Request copied. Nothing has been sent.';
-    } catch {
-      const copy = document.createElement('textarea');
-      copy.readOnly = true;
-      copy.rows = 8;
-      copy.value = summary;
-      copy.setAttribute('aria-label','Booking request to copy');
-      out.replaceChildren('Select and copy your request below.',copy);
-      copy.select();
-    }
-  };
 })();

@@ -10,9 +10,11 @@
   <link rel="preload" href="tour/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="tour/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=nav4">
-  <link rel="stylesheet" href="studio.css?v=orbit1">
+  <link rel="stylesheet" href="studio.css?v=book1">
+  <link rel="stylesheet" href="booking.css?v=book1">
   <script src="tour/viewer.js?v=orbit1" defer></script>
-  <script src="studio.js?v=orbit1" defer></script>
+  <script src="studio.js?v=book1" defer></script>
+  <script src="booking.js?v=book1" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -25,6 +27,11 @@
     <symbol id="blueprint" viewBox="0 0 24 24"><path d="M9 21H3V3h18v18h-7M3 13h10M10 3v10m6-4h5"/></symbol>
     <symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6"/></symbol>
     <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10q0 4-8 12Q4 14 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="cs-cam" viewBox="0 0 24 24"><path d="M3 6.7h4l1.8-2.8h6.4L17 6.7h4c.9 0 1.5.7 1.5 1.5v10.3c0 1-.6 1.6-1.5 1.6H3c-.9 0-1.5-.6-1.5-1.6V8.2c0-.8.6-1.5 1.5-1.5Z"/><circle cx="12" cy="13" r="4.1"/></symbol>
+    <symbol id="cs-ticket" viewBox="0 0 24 24"><path d="M2 5h20v5a2.1 2.1 0 0 0 0 4v5H2v-5a2.1 2.1 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></symbol>
+    <symbol id="cs-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="cs-ok" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="cs-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.6 2"/></symbol>
   </svg>
   <nav id="nav-pill" aria-label="Main navigation">
     <div class="nav-links nav-left" id="nav-left">
@@ -90,49 +97,118 @@
       </div>
     </section>
     <section id="booking" aria-labelledby="booking-title">
-      <div>
-        <div class="kicker"><span class="dot"></span>Booking request</div>
-        <h2 id="booking-title">Make something here.</h2>
+      <div id="complete-reservations">
+        <header class="cs-head">
+          <div class="cs-banner">
+            <img data-scene="Mural" src="optimized/hero.jpg" loading="lazy" decoding="async" alt="">
+            <img data-scene="Yard" src="tour/yard.webp" loading="lazy" decoding="async" alt="" hidden>
+          </div>
+          <div class="cs-heading">
+            <div class="cs-micro cs-location"><svg aria-hidden="true"><use href="#pin"/></svg>Downtown Los Angeles</div>
+            <h2 id="booking-title">Book the space<span>.</span></h2>
+            <p>Private access to the photo studio, basketball court and covered yard.</p>
+          </div>
+        </header>
+        <div class="cs-inner">
+          <p id="cs-load" role="status">Loading the studio calendar…</p>
+          <button id="cs-retry" type="button" hidden>Try again</button>
+          <noscript><p>Enable JavaScript to check dates and request a booking.</p></noscript>
+          <div id="cs-flow" hidden>
+            <div class="cs-switch">
+              <div class="cs-options" role="group" aria-label="Booking type">
+                <button type="button" data-path="shoot" aria-pressed="true"><svg aria-hidden="true"><use href="#cs-cam"/></svg>Book a shoot</button>
+                <button type="button" data-path="event" aria-pressed="false"><svg aria-hidden="true"><use href="#cs-ticket"/></svg>Host an experience</button>
+              </div>
+              <span class="cs-demo">All times Pacific</span>
+            </div>
+            <div id="cs-choose">
+              <div class="cs-choice-grid">
+                <div class="cs-calendar">
+                  <div class="cs-month">
+                    <h3 id="cs-month" aria-live="polite">Choose a date</h3>
+                    <div>
+                      <button type="button" id="cs-prev" aria-label="Previous month"><svg aria-hidden="true" class="cs-back"><use href="#cs-next"/></svg></button>
+                      <button type="button" id="cs-next-month" aria-label="Next month"><svg aria-hidden="true"><use href="#cs-next"/></svg></button>
+                    </div>
+                  </div>
+                  <div class="cs-week" aria-hidden="true"><span>Su</span><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span></div>
+                  <div id="cs-days" aria-label="Available dates" role="group"></div>
+                  <div class="cs-legend"><span>Available</span><span>Selected</span><span>Unavailable</span></div>
+                </div>
+                <div class="cs-config">
+                  <div id="cs-shoot">
+                    <div class="cs-line"><h3>Duration</h3><span>2 hr minimum</span></div>
+                    <div class="cs-durations" aria-label="Shoot duration" role="group">
+                      <button type="button" data-hours="2"><strong>2 hrs</strong><span></span></button>
+                      <button type="button" data-hours="4"><strong>4 hrs</strong><span></span></button>
+                      <button type="button" data-hours="8"><strong>8 hrs</strong><span></span></button>
+                      <button type="button" data-hours="12"><strong>12 hrs</strong><span></span></button>
+                    </div>
+                    <div id="cs-start" class="cs-line cs-start"><h3>Start time</h3><span>Los Angeles, PT</span></div>
+                    <div id="cs-times" role="group" aria-label="Start time, Pacific time"></div>
+                    <div class="cs-note"><svg aria-hidden="true"><use href="#cs-clock"/></svg><span>Allow time for setup and cleanup within your booking.</span></div>
+                  </div>
+                  <div id="cs-event" hidden>
+                    <div class="cs-line"><h3>Experience details</h3></div>
+                    <div class="cs-fields">
+                      <label class="cs-wide">Type of experience
+                        <select id="cs-kind">
+                          <option>Brand activation</option><option>Pop-up shop</option><option>Private event</option><option>Listening party</option><option>Workshop</option><option>Other</option>
+                        </select>
+                      </label>
+                      <label>Guest count<input id="cs-guests" max="9999" type="number" inputmode="numeric" min="1" step="1" required placeholder="Guests"></label>
+                      <label>Duration<select id="cs-run"><option value="2">2 hours</option><option value="4">4 hours</option><option selected value="6">6 hours</option><option value="8">8 hours</option><option value="10">10 hours</option><option value="12">12 hours</option></select></label>
+                      <label class="cs-wide">Preferred start time (PT)<select id="cs-event-time"></select></label>
+                    </div>
+                    <p class="cs-note">We’ll review your plans and quote the full space.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="cs-details" hidden>
+              <div class="cs-subhead">
+                <button class="cs-return" type="button" data-return="choose"><svg class="cs-back" aria-hidden="true"><use href="#arrow"/></svg> Date &amp; time</button>
+              </div>
+              <h3 id="cs-form-title">Tell us about your shoot</h3>
+              <div class="cs-fields">
+                <label>Name<input id="cs-name" autocomplete="name" required maxlength="80" type="text" placeholder="Full name"></label>
+                <label>Email<input id="cs-email" required type="email" autocomplete="email" maxlength="254" placeholder="Email address"></label>
+                <label id="cs-project-label">Shoot type<select id="cs-project"><option>Photography</option><option>Video production</option><option>Music video</option><option>Content creation</option><option>Other</option></select></label>
+                <label id="cs-crew-label">Cast &amp; crew<input type="number" id="cs-crew" min="1" max="9999" required step="1" inputmode="numeric" placeholder="Total people"></label>
+                <label class="cs-wide" id="cs-notes-label"><span>Project notes (optional)</span><textarea id="cs-notes" rows="3" maxlength="2000" placeholder="What are you creating?"></textarea></label>
+              </div>
+            </div>
+            <div id="cs-review" hidden>
+              <div class="cs-subhead"><button class="cs-return" type="button" data-return="details"><svg class="cs-back" aria-hidden="true"><use href="#arrow"/></svg> Edit details</button><button class="cs-link" type="button" data-return="choose">Change date or time</button></div>
+              <h3 id="cs-review-title">Review your booking</h3>
+              <dl id="cs-summary"></dl>
+              <p id="cs-terms"></p>
+            </div>
+            <div id="cs-complete" hidden aria-live="polite">
+              <div class="cs-done-mark" id="cs-done-mark"><svg aria-hidden="true"><use href="#cs-ok"/></svg></div>
+              <div class="cs-micro">Complete Studio</div>
+              <h3 id="cs-done-title"></h3>
+              <p id="cs-done-copy"></p>
+              <div class="receipt-tools">
+                <button id="cs-refresh" class="cs-link" type="button">Refresh status</button>
+                <button id="cs-copy" class="cs-link" type="button">Copy status link</button>
+              </div>
+              <input id="cs-url" aria-label="Private status link" readonly hidden>
+              <button type="button" class="cs-return" data-return="choose"><svg class="cs-back" aria-hidden="true"><use href="#arrow"/></svg> Back to booking</button>
+            </div>
+            <div id="cs-error" role="alert" tabindex="-1" hidden></div>
+            <div class="cs-bottom" id="cs-bottom">
+              <div class="cs-readout" aria-live="polite">
+                <span class="cs-micro" id="cs-total-label">Estimated total</span>
+                <strong id="cs-price"></strong>
+              </div>
+              <div class="cs-when" aria-live="polite"><span id="cs-date"></span><span id="cs-time"></span></div>
+              <button id="cs-continue" type="button" disabled><span>Continue</span><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            </div>
+            <p class="cs-disclosure">Requests go to Complete Studio for review. Your time is reserved only after confirmation.</p>
+          </div>
+        </div>
       </div>
-      <form class="booking-form">
-        <p class="notice">Copy your request to share with the studio. This form won’t send it or reserve a date.</p>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="Your name" required />
-          </div>
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="your@email.com" required />
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="date">Preferred Date</label>
-            <input type="date" id="date" name="date" required />
-          </div>
-          <div class="form-group">
-            <label for="time">Preferred Time</label>
-            <input type="time" id="time" name="time" required />
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="session">Session Type</label>
-          <select id="session" name="session" required>
-            <option value="" disabled selected>Select a session type</option>
-            <option value="photo-shoot">Photo Shoot</option>
-            <option value="video-shoot">Video Shoot</option>
-            <option value="recording">Recording Session</option>
-            <option value="event">Private Event</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="4" placeholder="Tell us about your project..."></textarea>
-        </div>
-        <button disabled type="submit" class="pill primary">Copy booking request</button><output aria-live="polite"></output>
-      </form>
     </section>
   </main>
   <footer><span>© 2026 Complete Studio. Los Angeles.</span><a href="#explore">Back to top ↑</a></footer>

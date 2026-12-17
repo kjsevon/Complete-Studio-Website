@@ -12,7 +12,7 @@ button,a{transition:background .2s,color .2s,transform .2s}
 svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;flex:none}
 .down{transform:rotate(90deg)}.back{transform:rotate(180deg)}
 section{max-width:none;padding:0}
-.kicker,.pill,#photo-count,footer,.form-group label{font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
+.kicker,.pill,#photo-count,footer{font-size:12px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;line-height:1.4}
 .kicker,.actions,.photo-controls,.pill,.round,.panel,.mode button,#reset-view{display:flex;align-items:center}
 .kicker{gap:10px}
 .kicker svg{width:17px;height:17px;stroke-width:2;color:var(--accent)}
@@ -99,17 +99,6 @@ h1 img{display:block;width:100%;height:auto}
   #photos img{transition:transform .45s}
   #photos button:hover img{transform:scale(1.04)}
 }
-#booking{padding:clamp(80px,8vw,156px) var(--edge);display:grid;gap:6vw}
-#booking{grid-template-columns:40% 1fr;scroll-margin-top:40px}
-#booking h2{max-width:9ch}
-.booking-form,.form-group{display:flex;flex-direction:column;gap:22px;min-width:0}
-.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.form-group{gap:9px}
-.form-group label{font-size:11px;color:#e4e2dd}
-.form-group :is(input,select,textarea){display:block;padding:13px 14px;background:#1a1a18;color-scheme:dark;border:1px solid #fff4;border-radius:7px;width:100%;min-width:0;min-height:50px;font-size:16px;resize:vertical}
-.form-group :is(input,select,textarea):focus{outline:1px solid var(--paper)}
-.notice,output{color:#c6c4bc;line-height:1.5;font-size:15px}
-output:empty{display:none}
 footer{padding:28px var(--edge);opacity:1;color:#b2afa7;display:flex;gap:14px;justify-content:space-between;font-size:11px;letter-spacing:.08em}
 dialog{position:fixed;inset:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#0b0b0a;color:white;overflow:hidden}
 dialog::backdrop{background:#111}
@@ -165,7 +154,6 @@ dialog .round{position:absolute}
  .actions .pill{font-size:10px;padding-inline:13px;gap:7px;min-height:46px}
  .actions{gap:8px}
  .actions svg{width:16px}
- #booking{grid-template-columns:33% 1fr}
 }
 @media(min-width:761px) and (max-width:875px){
  .actions .pill{padding-inline:11px;gap:6px;letter-spacing:.04em}
@@ -205,9 +193,7 @@ dialog .round{position:absolute}
  #photos button:first-child img{object-position:12% center}
  .photo-controls{gap:7px}
  #gallery-title{font-size:clamp(36px,10vw,54px)}
- #booking{display:flex;flex-direction:column;gap:34px;padding-block:66px}
  h2{font-size:clamp(50px,13vw,78px);margin:18px 0}
- #booking h2{max-width:100%;margin-bottom:0}
  .close{right:12px;top:14px}
  .mode{top:12px;left:12px;transform:none}
  .zoom{right:12px}
@@ -220,7 +206,6 @@ dialog .round{position:absolute}
  #lightbox .prev,#lightbox .next{top:auto;bottom:24px}
  footer{flex-wrap:wrap;font-size:10px}
 }
-@media(max-width:540px){.form-row{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:370px){
  :root{--edge:16px}
  .actions .pill,.pill{font-size:10px;padding-inline:12px;gap:6px}
@@ -233,7 +218,6 @@ dialog .round{position:absolute}
  #stops button{padding:10px 9px;font-size:12px}.zoom{right:10px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-output textarea{width:100%;padding:12px;color:#151515;background:white;user-select:text}
 .zoom button:disabled{opacity:.36;cursor:default;background:transparent}
 p{opacity:1;font-weight:400;letter-spacing:0}
 #locator{position:absolute;bottom:var(--gap);left:24px;padding:12px 16px;background:#151411d9;backdrop-filter:blur(12px);border:1px solid #fff4;border-radius:16px}

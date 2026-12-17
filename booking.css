@@ -1,0 +1,195 @@
+#complete-reservations{
+  container:booking / inline-size;
+  color-scheme:dark;
+  --cs-ink:#101010;--cs-light:#f6f4ee;--cs-sub:#b5b3ae;--cs-line:#373735;--cs-fire:#ff692f;
+  --cs-on:#15110f;--cs-action:var(--cs-fire);--cs-edge:max(var(--edge),(100cqi - 1240px)/2);
+  font:400 15px/1.35 Jost,Arial,sans-serif;color:var(--cs-light);background:var(--cs-ink);
+  -webkit-font-smoothing:antialiased;width:100%;text-align:left;
+}
+#complete-reservations :is(h2,h3,dl,dd,p){font:inherit;margin:0;letter-spacing:normal;max-width:none}
+#complete-reservations :is(input,button,select,textarea){font:inherit;letter-spacing:inherit;color:inherit;margin:0;max-width:100%;min-width:0}
+#complete-reservations button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;padding:0;border:0;line-height:1.25;touch-action:manipulation;transition:background-color .14s,color .14s,border-color .14s}
+#complete-reservations button:disabled{cursor:default}
+#complete-reservations svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* The banner leaves the full shared navigation unobstructed at #booking. */
+#complete-reservations .cs-head{min-height:clamp(218px,24cqi,295px);position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;padding:100px var(--cs-edge) 24px;background:#100d0d}
+#complete-reservations .cs-banner,#complete-reservations .cs-banner img,#complete-reservations .cs-banner:after{position:absolute;inset:0;width:100%;height:100%}
+#complete-reservations .cs-banner{z-index:-1;overflow:hidden}
+#complete-reservations .cs-banner img{object-fit:cover;object-position:center 29%}
+#complete-reservations .cs-banner img[data-scene="Yard"]{object-position:52% 57%}
+#complete-reservations .cs-banner:after{content:"";background:linear-gradient(0deg,#101010d9,transparent 44%),linear-gradient(90deg,#090809e6,#110c0f85 41%,transparent 76%),linear-gradient(#0005,transparent 50%)}
+#complete-reservations .cs-micro{font-size:11px;font-weight:500;line-height:1.35;letter-spacing:.13em;text-transform:uppercase}
+#complete-reservations .cs-location{display:flex;align-items:center;gap:6px;color:#fff}
+#complete-reservations .cs-location svg{color:var(--cs-fire);width:15px;height:15px;stroke-width:2.2}
+#complete-reservations h2{font:400 clamp(46px,7.25cqi,92px)/1.12 Anton,Impact,sans-serif;letter-spacing:-.015em;text-transform:uppercase;margin:11px 0 9px;color:#fff}
+#complete-reservations h2 span{color:var(--cs-fire)}
+#complete-reservations .cs-heading p{font-size:clamp(14px,1.65cqi,18px);color:#efede8;line-height:1.38;max-width:60ch}
+#complete-reservations .cs-inner{padding:0 var(--cs-edge)}
+/* Keep the scroll anchor stable as the calendar and form steps change height. */
+#complete-reservations{min-height:calc(100svh - 62px)}
+#complete-reservations:is([data-step=details],[data-step=review]) .cs-head{min-height:96px;padding-block:0}
+#complete-reservations:is([data-step=details],[data-step=review]) .cs-heading{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+@media (scripting:none){#complete-reservations #cs-load{display:none}}
+#complete-reservations :is(#cs-load,noscript p){padding-block:24px;color:var(--cs-sub)}
+#complete-reservations #cs-retry{min-height:46px;padding-inline:24px;border:1px solid #777;border-radius:100px;margin-bottom:32px}
+#complete-reservations :is(button,input,textarea,select,[tabindex],#cs-flow){scroll-margin-top:105px}
+#complete-reservations :is(input,textarea,select):focus-visible{outline:2px solid var(--cs-fire);outline-offset:2px}
+
+/* Shoot and experience choices */
+#complete-reservations .cs-switch,#complete-reservations .cs-options,#complete-reservations .cs-month,#complete-reservations .cs-line,#complete-reservations .cs-subhead,#complete-reservations .cs-bottom{display:flex;align-items:center;justify-content:space-between}
+#complete-reservations .cs-switch{border-bottom:1px solid var(--cs-line);gap:14px}
+#complete-reservations .cs-options{gap:clamp(22px,3.8cqi,52px)}
+#complete-reservations .cs-options button{position:relative;font-size:clamp(16px,2cqi,21px);font-weight:500;gap:10px;letter-spacing:-.02em;color:var(--cs-sub);min-height:clamp(62px,7.1cqi,78px)}
+#complete-reservations .cs-options button[aria-pressed=true]{color:var(--cs-light)}
+#complete-reservations .cs-options button[aria-pressed=true] svg{color:var(--cs-fire)}
+#complete-reservations .cs-options button[aria-pressed=true]:after{content:"";height:3px;position:absolute;bottom:-1px;left:0;right:0;background:var(--cs-fire)}
+#complete-reservations .cs-demo,#complete-reservations .cs-note,#complete-reservations .cs-line>span,#complete-reservations .cs-legend{font-size:13px;color:var(--cs-sub);line-height:1.4}
+#complete-reservations .cs-demo{font-size:12px}
+
+/* Booking calendar and configuration */
+#complete-reservations .cs-choice-grid{display:grid;grid-template-columns:46% 54%;margin:clamp(20px,3.2cqi,40px) 0;align-items:stretch}
+#complete-reservations .cs-calendar{padding-right:4cqi;position:relative}
+#complete-reservations .cs-config{padding-left:4cqi;border-left:1px solid var(--cs-line)}
+#complete-reservations h3{font:500 clamp(18px,2.1cqi,24px)/1.25 Jost,Arial,sans-serif;letter-spacing:-.02em;color:var(--cs-light)}
+#complete-reservations .cs-month{padding:0 2px 0 5px;min-height:34px}
+#complete-reservations .cs-month>div{display:flex;gap:8px}
+#complete-reservations .cs-month button{width:33px;height:33px;border:1px solid #555;border-radius:50%}
+#complete-reservations .cs-month button:disabled{opacity:.35}
+#complete-reservations .cs-month svg{width:15px}
+#complete-reservations .cs-back{transform:rotate(180deg)}
+#complete-reservations .cs-week,#complete-reservations #cs-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));justify-items:center;align-items:center;text-align:center;row-gap:3px}
+#complete-reservations .cs-week{font-size:11px;letter-spacing:.08em;color:var(--cs-sub);margin:18px 0 9px;text-transform:uppercase;font-weight:500}
+#complete-reservations #cs-days button{height:clamp(33px,3.85cqi,42px);width:clamp(33px,3.85cqi,42px);border-radius:50%;font-size:15px;font-variant-numeric:tabular-nums}
+#complete-reservations #cs-days button:disabled{color:#73716e;text-decoration:line-through;text-decoration-thickness:1px}
+#complete-reservations #cs-days button[aria-pressed=true]{color:var(--cs-on);font-weight:600;background:var(--cs-fire)}
+#complete-reservations .cs-legend{margin:15px 0 0;display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.75cqi,22px);font-size:12px}
+#complete-reservations .cs-legend span{display:inline-flex;align-items:center;gap:6px}
+#complete-reservations .cs-legend span:before{content:"";display:inline-block;width:7px;height:7px;background:var(--cs-light);border-radius:50%}
+#complete-reservations .cs-legend span:nth-child(2):before{background:var(--cs-fire)}
+#complete-reservations .cs-legend span:nth-child(3):before{background:#73716e;height:1px;width:10px;transform:rotate(-42deg)}
+#complete-reservations .cs-line{min-height:34px;margin-bottom:13px}
+#complete-reservations .cs-durations,#complete-reservations #cs-times{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#complete-reservations .cs-durations button,#complete-reservations #cs-times button{border:1px solid #4b4a48;border-radius:9px;color:var(--cs-light);background:#171716;position:relative}
+#complete-reservations .cs-durations button{flex-direction:column;padding:14px 0;gap:4px}
+#complete-reservations .cs-durations strong{font-weight:500;font-size:clamp(16px,1.9cqi,20px);letter-spacing:-.015em}
+#complete-reservations .cs-durations span{font-size:14px;color:var(--cs-sub)}
+#complete-reservations .cs-start{margin-top:clamp(18px,2.65cqi,32px)}
+#complete-reservations #cs-times{grid-template-columns:repeat(3,minmax(0,1fr))}
+#complete-reservations #cs-times button{height:44px;font-size:15px;border-radius:99px}
+#complete-reservations :is(.cs-durations,#cs-times) button[aria-pressed=true]{background:color-mix(in srgb,var(--cs-fire) 12%,var(--cs-ink));border-color:var(--cs-fire);color:var(--cs-light);box-shadow:inset 0 0 0 .5px var(--cs-fire)}
+#complete-reservations .cs-durations button[aria-pressed=true] span{color:color-mix(in srgb,var(--cs-fire) 78%,#fff);font-weight:500}
+#complete-reservations .cs-durations button[aria-pressed=true]:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cs-fire);position:absolute;right:7px;top:7px}
+#complete-reservations #cs-times button[aria-pressed=true]:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--cs-fire)}
+#complete-reservations #cs-times button:disabled{background:none;color:#757572;border-color:#2d2d2b;text-decoration:line-through}
+#complete-reservations .cs-note{display:flex;align-items:flex-start;gap:8px;margin-top:17px}
+#complete-reservations .cs-note svg{width:16px;height:16px;margin-top:1px}
+
+/* Summary and action */
+#complete-reservations .cs-bottom{border-top:1px solid var(--cs-line);padding:22px 0;justify-content:flex-start;gap:clamp(18px,3.3cqi,42px)}
+#complete-reservations .cs-readout,#complete-reservations .cs-when{display:flex;flex-direction:column;gap:3px}
+#complete-reservations .cs-readout span{color:var(--cs-sub)}
+#complete-reservations .cs-readout strong{font:400 clamp(28px,3.25cqi,38px)/1.14 Anton,Impact,sans-serif;letter-spacing:.005em}
+#complete-reservations .cs-when{font-size:15px;line-height:1.3;border-left:1px solid var(--cs-line);padding-left:clamp(18px,3.3cqi,42px)}
+#complete-reservations #cs-time{font-size:14px;color:var(--cs-sub)}
+#complete-reservations #cs-continue{background:var(--cs-action);border-radius:99px;min-height:50px;min-width:clamp(160px,20cqi,220px);font-size:13px;letter-spacing:.095em;text-transform:uppercase;font-weight:600;padding:0 25px;gap:24px;color:var(--cs-on);margin-left:auto}
+#complete-reservations #cs-continue:disabled{opacity:.5}
+#complete-reservations #cs-continue svg{transition:transform .2s}
+#complete-reservations .cs-disclosure{color:var(--cs-sub);font-size:14px;line-height:1.45;padding:0 0 28px}
+
+/* Contact details, review and receipt */
+#complete-reservations .cs-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#complete-reservations .cs-wide{grid-column:1/-1}
+#complete-reservations label{display:grid;gap:7px;align-content:start;color:#d4d2cd;font-size:14px;font-weight:400}
+#complete-reservations :is(input,select,textarea){font-size:16px;display:block;padding:10px 12px;min-height:45px;width:100%;border:1px solid #504f4b;border-radius:7px;background:#1a1a19;color:var(--cs-light)}
+#complete-reservations select{appearance:none;-webkit-appearance:none;height:46px;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,#d3d0ca 50%),linear-gradient(135deg,#d3d0ca 50%,transparent 50%);background-position:right 17px center,right 12px center;background-size:5px 5px;background-repeat:no-repeat}
+#complete-reservations textarea{resize:vertical}
+#complete-reservations :is(input,textarea)::placeholder{color:#aaa9a8}
+#complete-reservations #cs-details,#complete-reservations #cs-review,#complete-reservations #cs-complete{padding:22px 0 30px}
+#complete-reservations #cs-details h3,#complete-reservations #cs-review h3,#complete-reservations #cs-complete h3{font:400 clamp(29px,3.7cqi,44px)/1.2 Anton,Impact,sans-serif;letter-spacing:-.01em;text-transform:uppercase;margin:16px 0 20px}
+#complete-reservations .cs-subhead{gap:12px}
+#complete-reservations .cs-return,#complete-reservations .cs-link{min-height:36px;font-size:14px;color:var(--cs-sub)}
+#complete-reservations .cs-return svg{width:17px}
+#complete-reservations .cs-link{text-decoration:underline;text-underline-offset:4px}
+#complete-reservations #cs-summary{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}
+#complete-reservations #cs-summary div{border-top:1px solid var(--cs-line);padding-top:13px;overflow-wrap:anywhere}
+#complete-reservations #cs-summary dt{color:var(--cs-sub);font-size:12px;margin-bottom:6px}
+#complete-reservations #cs-summary dd{font-size:17px}
+#complete-reservations #cs-terms{margin-top:20px;color:var(--cs-sub)}
+#complete-reservations #cs-summary dd{white-space:pre-wrap}
+#complete-reservations #cs-complete{text-align:center}
+#complete-reservations .cs-done-mark{display:grid;place-content:center;width:52px;height:52px;margin:12px auto 18px;background:var(--cs-fire);border-radius:50%;color:var(--cs-on)}
+#complete-reservations .cs-done-mark svg{width:30px;height:30px}
+#complete-reservations #cs-done-copy{margin:0 auto 16px;max-width:46ch}
+#complete-reservations #cs-error{padding:0 0 14px;color:#ffb799}
+
+@media(hover:hover){
+  #complete-reservations :is(#cs-days,.cs-month) button:enabled:not([aria-pressed=true]):hover{background:#343432}
+  #complete-reservations :is(#cs-times,.cs-durations) button:enabled:hover{border-color:var(--cs-light)}
+  #complete-reservations :is(.cs-link,.cs-return,.cs-options button):hover{color:#fff}
+  #complete-reservations #cs-continue:enabled:hover{background:var(--cs-light)}
+  #complete-reservations #cs-continue:enabled:hover svg{transform:translateX(4px)}
+}
+
+@container booking (max-width:760px){
+  #complete-reservations .cs-banner img[data-scene="Mural"]{object-position:center 23%}
+  #complete-reservations .cs-head{padding-top:max(92px,calc(76px + env(safe-area-inset-top)))}
+  #complete-reservations .cs-demo{display:none}
+  #complete-reservations .cs-calendar{padding-right:3.1cqi}
+  #complete-reservations .cs-config{padding-left:3.1cqi}
+  #complete-reservations .cs-durations,#complete-reservations #cs-times{gap:6px}
+  #complete-reservations .cs-durations button{padding-block:12px}
+  #complete-reservations .cs-durations span,#complete-reservations #cs-times button{font-size:13px}
+  #complete-reservations .cs-legend{font-size:11px;gap:12px}
+  #complete-reservations .cs-line>span,#complete-reservations .cs-note{font-size:12px}
+  #complete-reservations .cs-fields{gap:12px}
+}
+@container booking (max-width:655px){
+  #complete-reservations .cs-head{padding: max(92px,calc(76px + env(safe-area-inset-top))) var(--cs-edge) 20px;min-height:212px}
+  #complete-reservations .cs-heading p{font-size:14px;max-width:37ch;text-wrap:pretty}
+  #complete-reservations .cs-banner img[data-scene="Mural"]{object-position:60% 19%}
+  #complete-reservations .cs-banner:after{background:linear-gradient(0deg,#0e0d0ef7,#100f1090 44%,#0b0a0b16 88%),linear-gradient(90deg,#0d0c0dc7,transparent)}
+  #complete-reservations .cs-location{font-size:10px}
+  #complete-reservations h2{font-size:clamp(36px,10.8cqi,52px);margin:10px 0 6px}
+  #complete-reservations .cs-choice-grid{display:block;margin:18px auto}
+  #complete-reservations .cs-calendar{padding-right:0}
+  #complete-reservations .cs-config{margin-top:20px;padding:17px 0 0;border-left:0;border-top:1px solid var(--cs-line)}
+  #complete-reservations .cs-options{width:100%;gap:3cqi;justify-content:space-around}
+  #complete-reservations .cs-options button{font-size:clamp(14px,4.12cqi,18px);gap:6px;min-height:55px}
+  #complete-reservations .cs-options button svg{width:17px;height:17px}
+  #complete-reservations .cs-month{padding:0 0 0 4px}
+  #complete-reservations .cs-week{margin:10px 0 6px}
+  #complete-reservations .cs-legend{margin-top:12px;gap:5cqi}
+  #complete-reservations .cs-bottom{display:grid;grid-template-columns:auto 1fr;gap:13px 5cqi;padding:17px 0 12px}
+  #complete-reservations #cs-continue{width:100%;grid-column:1/-1}
+  #complete-reservations .cs-when{border:0;text-align:right;padding:0;font-size:14px}
+  #complete-reservations #cs-time{font-size:13px}
+  #complete-reservations .cs-micro{font-size:10px}
+  #complete-reservations #cs-total-label{letter-spacing:.07em}
+  #complete-reservations .cs-readout strong{font-size:26px}
+  #complete-reservations .cs-durations button{min-height:64px}
+  #complete-reservations .cs-line{margin-bottom:9px}
+  #complete-reservations .cs-start{margin-top:13px}
+  #complete-reservations .cs-fields{gap:12px}
+  #complete-reservations #cs-details .cs-fields,#complete-reservations #cs-summary{grid-template-columns:1fr}
+  #complete-reservations .cs-disclosure{font-size:13px}
+}
+@container booking (max-width:370px){
+  #complete-reservations .cs-readout strong{font-size:22px}
+  #complete-reservations .cs-when,#complete-reservations #cs-time{font-size:12px}
+  #complete-reservations .cs-line{gap:8px}
+  #complete-reservations .cs-heading p{font-size:13px}
+}
+@media(pointer:coarse){
+  #complete-reservations .cs-month button,#complete-reservations .cs-return,#complete-reservations .cs-link{min-height:44px;min-width:44px}
+  #complete-reservations #cs-days button{height:44px;width:min(100%,44px)}
+  #complete-reservations #cs-days{row-gap:1px}
+}
+#complete-reservations .receipt-tools{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:center}
+#complete-reservations #cs-url{display:block;max-width:50ch;margin:10px auto}
+#complete-reservations #cs-complete .cs-return{margin-top:18px}
+#complete-reservations #cs-done-copy{line-height:1.6}
+#complete-reservations .cs-switch{scroll-margin-top:100px}
+#complete-reservations .cs-disclosure{font-size:14px}
+#complete-reservations :is(#cs-start,#cs-done-title,#cs-form-title,#cs-review-title){scroll-margin-top:115px}
+#complete-reservations .cs-options button[disabled]{opacity:.65}
+#complete-reservations .cs-durations button[aria-pressed=true]:before{pointer-events:none}
