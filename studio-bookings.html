@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Booking desk — Complete Studio</title>
+  <script src="studio-bookings.js?v=desk1"></script>
+  <link rel="icon" href="logos/Complete_logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="studio-bookings.css?v=desk1">
+</head>
+<body>
+  <header>
+    <img src="logos/Complete_logo.svg" alt="Complete" width="76" height="32">
+    <a href="studio.html#booking" target="_blank" rel="noopener noreferrer">Studio page <span aria-hidden="true">↗</span></a>
+    <button id="logout" hidden>Sign out</button>
+  </header>
+  <main>
+    <div id="access">
+      <p class="label">Owner access</p>
+      <h1>Booking desk<span>.</span></h1>
+      <noscript>Enable JavaScript to access studio bookings.</noscript>
+      <form id="login" autocomplete="off">
+        <label for="key">Private access key</label>
+        <input type="password" id="key" autocomplete="off" spellcheck="false" autocapitalize="off" maxlength="128" required>
+        <p id="login-error" role="alert" hidden></p>
+        <button class="primary" disabled>Open booking desk</button>
+      </form>
+      <p class="caption">Your private access link also opens this page. Keep it somewhere safe.</p>
+    </div>
+    <div id="desk" hidden>
+      <div class="heading">
+        <div>
+          <p class="label">Complete Studio · Los Angeles time</p>
+          <h1>Booking desk<span>.</span></h1>
+        </div>
+        <div class="actions">
+          <button id="refresh">Refresh</button>
+          <button class="primary" id="block" aria-haspopup="dialog">+ Block time</button>
+        </div>
+      </div>
+      <p id="delivery" class="caption"></p>
+      <details id="preferences">
+        <summary>Booking settings</summary>
+        <form id="settings" autocomplete="off">
+          <fieldset>
+            <legend>Notifications</legend>
+            <label>Studio inbox<input id="recipient" type="email" autocomplete="off" spellcheck="false" maxlength="254" autocapitalize="off"></label>
+            <label class="inline"><input id="mail" type="checkbox"> Send booking emails to the studio and guests</label>
+            <p id="mail-hint" class="caption"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Shoot pricing</legend>
+            <label class="inline"><input id="fixed" type="checkbox"> Show package rates on the site</label>
+            <div id="rates" hidden>
+              <label>2 hrs · USD<input data-hours="2" type="number" min="1" max="999999" step="1" inputmode="numeric"></label>
+              <label>4 hrs · USD<input data-hours="4" type="number" min="1" max="999999" step="1" inputmode="numeric"></label>
+              <label>8 hrs · USD<input data-hours="8" type="number" min="1" max="999999" step="1" inputmode="numeric"></label>
+              <label>12 hrs · USD<input data-hours="12" type="number" min="1" max="999999" step="1" inputmode="numeric"></label>
+            </div>
+            <p class="caption">Leave this off to quote each shoot individually. Experiences always get a custom quote.</p>
+          </fieldset>
+          <div class="actions">
+            <button id="save" class="primary">Save settings</button>
+            <p class="caption">Changes apply to new requests.</p>
+          </div>
+        </form>
+      </details>
+      <div id="views" role="group" aria-label="Booking lists">
+        <button data-view="pending" aria-pressed="true">Pending <span></span></button>
+        <button data-view="upcoming" aria-pressed="false">Upcoming <span></span></button>
+        <button data-view="history" aria-pressed="false">History <span></span></button>
+      </div>
+      <p id="message" role="status" hidden></p>
+      <p id="error" role="alert" hidden></p>
+      <div id="entries" aria-label="Bookings" role="region"></div>
+    </div>
+  </main>
+  <dialog id="confirm" aria-labelledby="prompt">
+    <form id="change">
+      <p class="label">Complete Studio</p>
+      <h2 id="prompt"></h2>
+      <div id="schedule" hidden>
+        <p class="caption">Block time for private use or a reservation made elsewhere. This applies to the entire property, in Los Angeles time.</p>
+        <label>Date<input id="date" type="date"></label>
+        <label class="inline"><input id="all-day" type="checkbox" checked> All day</label>
+        <div id="hours" hidden>
+          <label>Start<select id="start"></select></label>
+          <label>End<select id="end"></select></label>
+        </div>
+        <label>Private note (optional)<input id="note" type="text" maxlength="180" placeholder="Direct booking or maintenance"></label>
+      </div>
+      <p id="explain"></p>
+      <p id="notice" class="caption"></p>
+      <div class="actions">
+        <button id="back" type="button" autofocus>Go back</button>
+        <button id="apply" class="primary"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
