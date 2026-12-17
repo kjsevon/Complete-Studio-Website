@@ -10,9 +10,9 @@
   <link rel="preload" href="tour/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="tour/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=nav4">
-  <link rel="stylesheet" href="studio.css?v=nav3">
+  <link rel="stylesheet" href="studio.css?v=layout1">
   <script src="tour/viewer.js?v=plan1" defer></script>
-  <script src="studio.js?v=plan1" defer></script>
+  <script src="studio.js?v=layout1" defer></script>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -40,50 +40,53 @@
     </div>
   </nav>
   <main>
-    <section id="gallery" aria-label="Studio photos" aria-roledescription="carousel">
-      <img id="photo" src="tour/yard.webp" fetchpriority="high" alt="String lights above the illuminated Complete mural in the yard" width="2000" height="1333">
-      <button class="round enlarge" aria-label="View full photo"><svg><use href="#expand"/></svg></button>
+    <section id="explore" aria-label="Explore Complete Studio">
       <div class="hero-copy">
         <div class="kicker"><svg><use href="#pin"/></svg>Downtown Los Angeles</div>
         <h1><img src="logos/complete-studio-logo.svg" alt="Complete Studio" width="2080" height="883" /></h1>
-        <div class="actions">
-          <button class="pill primary" data-tour="overview"><svg><use href="#cube"/></svg>Virtual tour</button>
-          <a href="#booking" class="pill">Book the space <svg class="down"><use href="#arrow"/></svg></a>
-        </div>
       </div>
-      <div class="photo-controls">
-        <span class="counter" aria-live="polite"><span id="number">01</span><i></i>08</span>
-        <button class="round prev" aria-label="Previous photo"><svg class="back"><use href="#arrow"/></svg></button>
-        <button class="round next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>
+      <div class="floor">
+        <button class="model" data-tour="overview" aria-label="Open full 3D floor plan">
+          <img src="tour/plan.webp" width="2050" height="1230" fetchpriority="high" alt="Cutaway of Complete Studio with the photo studio on the left, court in the center and covered yard on the right">
+        </button>
+        <button class="marker" data-tour="0" aria-label="Enter the photo studio">01</button>
+        <button class="marker" data-tour="2" aria-label="Enter the basketball court">02</button>
+        <button class="marker" data-tour="3" aria-label="Enter the covered yard">03</button>
       </div>
-    </section>
-    <section id="explore" aria-labelledby="explore-title">
-      <div class="plan-info">
+      <div class="actions">
+        <button class="pill primary" data-tour="overview"><svg><use href="#cube"/></svg>Virtual tour</button>
+        <a href="#booking" class="pill dark">Book the space <svg class="down"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="plan-bar">
         <div class="kicker"><span class="dot"></span>Interactive floor plan</div>
-        <h2 id="explore-title">Step inside</h2>
-        <p>Take a look from above or pick a spot to start walking.</p>
         <div class="rooms">
           <button data-tour="0"><span>01</span> Photo studio <svg><use href="#arrow"/></svg></button>
           <button data-tour="2"><span>02</span> Basketball court <svg><use href="#arrow"/></svg></button>
           <button data-tour="3"><span>03</span> Covered yard <svg><use href="#arrow"/></svg></button>
         </div>
+        <button class="dimensions pill dark" data-plan aria-haspopup="dialog" aria-label="View floor plan with dimensions"><svg><use href="#blueprint"/></svg>Dimensions</button>
       </div>
-      <div class="floor">
-        <button class="model" data-tour="overview" aria-label="Open full 3D floor plan">
-          <img src="tour/plan.webp" width="2050" height="1230" loading="lazy" alt="Cutaway of Complete Studio with the photo studio on the left, court in the center and covered yard on the right">
-        </button>
-        <button class="marker" data-tour="0" aria-label="Enter the photo studio">01</button>
-        <button class="marker" data-tour="2" aria-label="Enter the court">02</button>
-        <button class="marker" data-tour="3" aria-label="Enter the yard">03</button>
-        <div class="actions">
-          <button class="pill dark" data-tour="overview"><svg><use href="#expand"/></svg>Open 3D view</button>
-          <button class="pill primary" data-plan aria-haspopup="dialog"><svg><use href="#blueprint"/></svg>Floor plan</button>
-        </div>
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title" aria-roledescription="carousel">
+      <div class="photo-controls">
+        <h2 id="gallery-title">The space</h2>
+        <button class="round prev" aria-label="Previous photos" aria-controls="photos"><svg class="back"><use href="#arrow"/></svg></button>
+        <button class="round next" aria-label="Next photos" aria-controls="photos"><svg><use href="#arrow"/></svg></button>
+      </div>
+      <div id="photos">
+        <button class="wide"><img src="tour/yard.webp" loading="lazy" alt="String lights above the illuminated Complete mural in the yard"></button>
+        <button><img src="optimized/IMG_8448-960.jpg" loading="lazy" alt="Afternoon sun on the plants by the yard murals"></button>
+        <button class="wide"><img src="optimized/IMG_6816-960.jpg" loading="lazy" alt="Wide view of the photo studio with a paper backdrop and softbox"></button>
+        <button><img src="optimized/IMG_8781-960.jpg" loading="lazy" alt="Portrait mural lit in violet and blue"></button>
+        <button class="wide"><img src="optimized/IMG_6822-960.jpg" loading="lazy" alt="Blue seats and wood coffee tables in the studio lounge"></button>
+        <button><img src="optimized/IMG_6828-960.jpg" loading="lazy" alt="Brick walls, murals and the open yard under the canopy"></button>
+        <button class="wide"><img src="optimized/012A1100-960.jpg" loading="lazy" alt="Lighting equipment and a white seamless backdrop"></button>
+        <button><img src="optimized/IMG_9101-960.jpg" loading="lazy" alt="Motorcycle in the spotlight during an event"></button>
       </div>
     </section>
     <section id="booking" aria-labelledby="booking-title">
       <div>
-        <div class="kicker"><span class="dot"></span>Book the space</div>
+        <div class="kicker"><span class="dot"></span>Booking request</div>
         <h2 id="booking-title">Make something here.</h2>
       </div>
       <form class="booking-form">
@@ -127,9 +130,10 @@
       </form>
     </section>
   </main>
-  <footer><span>© 2026 Complete Studio. Los Angeles.</span><a href="#gallery">Back to top ↑</a></footer>
+  <footer><span>© 2026 Complete Studio. Los Angeles.</span><a href="#explore">Back to top ↑</a></footer>
   <dialog id="lightbox" aria-label="Full photo">
     <img alt="">
+    <span id="photo-count" aria-live="polite"></span>
     <button class="round close" aria-label="Close photo"><svg><use href="#x"/></svg></button>
     <button class="round prev" aria-label="Previous photo"><svg class="back"><use href="#arrow"/></svg></button>
     <button class="round next" aria-label="Next photo"><svg><use href="#arrow"/></svg></button>

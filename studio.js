@@ -1,52 +1,59 @@
 (() => {
   const $ = s => document.querySelector(s);
-  const gallery = $('#gallery'), photo = $('#photo'), lightbox = $('#lightbox'), tour = $('#tour');
-  const photos = [
-    ['tour/yard.webp', photo.alt],
-    ['optimized/IMG_6816-960.jpg', 'Wide view of the studio with a paper backdrop and softbox'],
-    ['optimized/012A1100-960.jpg', 'Lighting equipment and a white seamless backdrop'],
-    ['optimized/IMG_6822-960.jpg', 'Blue seats and wood coffee tables in the studio lounge'],
-    ['optimized/IMG_6828-960.jpg', 'Brick walls, murals and the open yard under the canopy'],
-    ['optimized/IMG_8448-960.jpg', 'Afternoon sun on the plants by the yard murals'],
-    ['optimized/IMG_8781-960.jpg', 'Portrait mural lit in violet and blue'],
-    ['optimized/IMG_9101-960.jpg', 'Motorcycle in the spotlight during an event']
-  ];
-  let index = 0;
+  const strip = $('#photos'), lightbox = $('#lightbox'), tour = $('#tour');
+  const photos = [...strip.querySelectorAll('img')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  function changePhoto(step) {
-    index = (index + step + photos.length) % photos.length;
-    const [src, alt] = photos[index];
-    for (const img of [photo, lightbox.querySelector('img')]) {
-      img.src = src;
-      img.alt = alt;
-      if (!reduced.matches && img.animate) img.animate([{opacity:.5},{opacity:1}], {duration:300});
+  let index = 0;
+  function showPhoto(i) {
+    index = (i + photos.length) % photos.length;
+    const full = lightbox.querySelector('img');
+    full.src = photos[index].src;
+    full.alt = photos[index].alt;
+    $('#photo-count').textContent = String(index + 1).padStart(2, '0') + ' / ' + String(photos.length).padStart(2, '0');
+    if (!reduced.matches && full.animate) full.animate([{opacity:.5},{opacity:1}], {duration:250});
+  }
+  photos.forEach((img, i) => {
+    const button = img.parentElement;
+    button.setAttribute('aria-label', 'View photo ' + (i+1) + ' of ' + photos.length + ', ' + img.alt);
+    button.setAttribute('aria-haspopup', 'dialog');
+    button.onclick = () => { showPhoto(i); lightbox.showModal(); };
+  });
+  function scrollPhotos(step) {
+    const left = strip.scrollLeft;
+    const end = strip.scrollWidth - strip.clientWidth;
+    const stops = photos.map(img => img.parentElement.offsetLeft - photos[0].parentElement.offsetLeft);
+    const next = step > 0
+      ? left >= end - 2 ? 0 : stops.find(x => x > left + 2) ?? end
+      : left <= 2 ? end : stops.reverse().find(x => x < left - 2) ?? 0;
+    strip.scrollTo({left: next, behavior: reduced.matches ? 'instant' : 'smooth'});
+  }
+  $('#gallery .prev').onclick = () => scrollPhotos(-1);
+  $('#gallery .next').onclick = () => scrollPhotos(1);
+  $('#lightbox .prev').onclick = () => showPhoto(index-1);
+  $('#lightbox .next').onclick = () => showPhoto(index+1);
+  strip.onkeydown = e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    const i = photos.findIndex(img => img.parentElement === e.target);
+    photos[(i + (e.key === 'ArrowRight' ? 1 : -1) + photos.length) % photos.length].parentElement.focus();
+  };
+  lightbox.onkeydown = e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    e.preventDefault();
+    showPhoto(index + (e.key === 'ArrowRight' ? 1 : -1));
+  };
+  let start;
+  lightbox.onpointerdown = e => {
+    start = e.isPrimary && !e.target.closest('button') ? e : null;
+  };
+  lightbox.onpointercancel = () => start = null;
+  lightbox.onpointerup = e => {
+    if (start && e.pointerId === start.pointerId) {
+      const dx = e.clientX - start.clientX;
+      if (Math.abs(dx) > Math.max(48, Math.abs(e.clientY-start.clientY)*1.5)) showPhoto(dx>0 ? -1 : 1);
+      start = null;
     }
-    $('#number').textContent = String(index + 1).padStart(2,'0');
-    $('.counter').style.setProperty('--progress', (index + 1) / photos.length);
-  }
-  $('.enlarge').onclick = () => { changePhoto(0); lightbox.showModal(); };
-  for (const area of [gallery, lightbox]) {
-    area.querySelector('.prev').onclick = () => changePhoto(-1);
-    area.querySelector('.next').onclick = () => changePhoto(1);
-    area.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-        e.preventDefault();
-        changePhoto(e.key === 'ArrowRight' ? 1 : -1);
-      }
-    });
-    let start;
-    area.addEventListener('pointerdown', e => {
-      if (!e.target.closest('button,a') && e.isPrimary) start = e;
-    });
-    area.addEventListener('pointercancel', () => start = null);
-    area.addEventListener('pointerup', e => {
-      if (start && e.pointerId === start.pointerId) {
-        const dx = e.clientX - start.clientX;
-        if (Math.abs(dx) > Math.max(48, Math.abs(e.clientY - start.clientY)*1.5)) changePhoto(dx>0 ? -1 : 1);
-        start = null;
-      }
-    });
-  }
+  };
   document.querySelectorAll('dialog').forEach(d => {
     d.querySelector('.close').onclick = () => d.close();
   });
