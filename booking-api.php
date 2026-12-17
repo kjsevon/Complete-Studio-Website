@@ -153,7 +153,7 @@ try {
     $input=json_decode($raw,true,8);
     if (!is_array($input)) reject('Invalid request.');
     $action=$input['action']??'';
-    $owner=in_array($action,['inbox','configure','block','decision'],true);
+    $owner=in_array($action,['inbox','configure','block','decision','testAlert'],true);
     if ($owner && !hash_equals(OWNER_HASH,hash('sha256',$_SERVER['HTTP_X_STUDIO_KEY']??''))) {
         reject('Sign in with the private booking key.',403);
     }
@@ -163,6 +163,16 @@ try {
     $min=date('Y-m-d',strtotime('+1 day'));
     $max=date('Y-m-d',strtotime('+1 year'));
     $cfg=config($db);
+    if ($action==='testAlert') {
+        if (!$cfg['mailEnabled']) reject('Enable email with the studio inbox first.');
+        limitRequests($db,'owner','test',1,300);
+        $code=strtoupper(bin2hex(random_bytes(5)));
+        $sent=sendNotice($cfg['recipient'],'Booking desk test '.$code,
+            "Booking alerts for Complete Studio are connected to this inbox.\n\n".
+            "This is a test. No space was reserved and no payment was taken.\n\n".
+            "Use your private access file to open the booking desk.\nhttps://completestudio.com/studio-bookings.html");
+        respond(['ok'=>true,'notified'=>$sent,'code'=>$code]);
+    }
     if ($action==='configure') {
         $email=field($input,'recipient',254,false);
         if ($email!=='') address($email);
