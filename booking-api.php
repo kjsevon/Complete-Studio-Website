@@ -122,13 +122,16 @@ function notify(PDO $db,array $row,array $cfg,?string $token=null): bool {
         ' - '.date('g:i A',strtotime($row['date'].' '.($row['start']+$row['hours']).':00')).' Pacific time';
     $type=$row['kind']==='shoot'?'Shoot':'Experience';
     $detail="$type | $id\n$date";
+    if ($row['price']!==null) $detail.="\nShoot price $".number_format((int)$row['price'])." USD";
     if ($token!==null) {
         $alert=sendNotice($cfg['recipient'],'New request '.$id,
             "A new booking request is waiting for review.\n\n$detail\n\nOpen the private inbox to review the details.\nhttps://completestudio.com/studio-bookings.html");
         query($db,'UPDATE bookings SET alerted=? WHERE id=?',[(int)$alert,$id]);
     }
     $states=[
-      'pending'=>['Request received','We received your request. The date is not reserved yet. The studio will review your plans and confirm availability and pricing.'],
+      'pending'=>['Request received','We received your request. The date is not reserved yet. '.
+          ($row['price']===null?'The studio will review your plans and confirm availability and pricing.':
+           'The studio will review your shoot and let you know whether your booking is approved.')],
       'approved'=>['Booking confirmed','Your booking at Complete Studio is confirmed. Please include setup and cleanup in your reserved time.'],
       'declined'=>['Request declined','We could not confirm this request. Visit the studio page to request a different date.'],
       'cancelled'=>['Booking cancelled','This booking has been cancelled.']

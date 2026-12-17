@@ -104,7 +104,7 @@
     all('#cs-event-time option').forEach(o=>o.disabled=!open.includes(Number(o.value)));
     el('event-time').value=event.start??'';
     el('run').value=event.hours;
-    text('total-label',quote()===null?'Pricing':'Estimated total');
+    text('total-label',quote()===null?'Pricing':'Shoot price');
     text('price',rate(quote()));
     text('date',selected?displayDate(selected):chooseDay?'Select another day':'No open times');
     text('time',selected?range(choice().start,choice().hours):chooseDay?'No matching times':'Try another month or duration');
@@ -147,7 +147,7 @@
     }
     text('review-title',isEvent()?'Review your inquiry':'Review your shoot');
     text('terms',quote()===null?'The studio will review your plans and quote the full space. No payment is due now.':
-      'The estimated price covers '+details.hours+' hours including setup and cleanup. No payment is collected here.');
+      'The price includes '+details.hours+' hours for your shoot, setup and cleanup. No payment is due now.');
   }
   function show(next,scroll=false) {
     step=next;
@@ -203,7 +203,8 @@
     };
     const [title,message]=states[res.status];
     text('done-title',title);
-    text('done-copy',res.id+' · '+displayDate(res.date)+' · '+range(res.start,res.hours)+'. '+message+' Save this private link to check for updates.');
+    const price=res.price==null?'':' · '+rate(res.price);
+    text('done-copy',res.id+' · '+displayDate(res.date)+' · '+range(res.start,res.hours)+price+'. '+message+' Save this private link to check for updates.');
     el('done-mark').hidden=res.status==='declined'||res.status==='cancelled';
     el('url').hidden=true; text('copy','Copy status link');
     history.replaceState(null,'','#booking/'+secret);
