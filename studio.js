@@ -72,6 +72,7 @@
 
     const floor = $('.floor'), model = $('.model'), canvas = model.querySelector('canvas');
     const pins = [...floor.querySelectorAll('.marker')], toggle = floor.querySelector('.spin');
+    const entry = floor.querySelector('.entry-sign');
     const hover = matchMedia('(hover: hover)');
     let visible = false, paused = false, loading = false, render;
     let frame = 0, last = 0, phase = 0, turn = 0, tilt = 0, pointer = null;
@@ -82,6 +83,8 @@
       model.classList.remove('ready');
       toggle.hidden = true;
       pins.forEach(pin => { pin.style.left = ''; pin.style.top = ''; });
+      entry.style.removeProperty('--entry-x');
+      entry.style.removeProperty('top');
     }
     function sync() {
       cancelAnimationFrame(frame);
@@ -90,7 +93,7 @@
       if (!active()) return;
       if (!render && !loading) {
         loading = true;
-        model.querySelector('img').decode().catch(() => {}).then(() => createStudioPreview(canvas,pins))
+        model.querySelector('img').decode().catch(() => {}).then(() => createStudioPreview(canvas,pins,entry))
           .then(draw => { render = draw; sync(); })
           .catch(poster);
       }
@@ -182,7 +185,7 @@
     const fx = ((previous?.x ?? cx) - art.left) / art.width;
     const fy = ((previous?.y ?? cy) - art.top) / art.height;
     scale = Math.min(8, Math.max(1, next));
-    const ratio = landscape.matches ? 3240/1260 : 1260/3240;
+    const ratio = landscape.matches ? 3540/1260 : 1260/3240;
     const w = Math.min(pane.clientWidth, pane.clientHeight * ratio) * scale;
     drawing.style.width = w + 'px';
     drawing.style.height = w / ratio + 'px';

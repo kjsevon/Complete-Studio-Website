@@ -59,9 +59,26 @@ async function loadStudioModel(c, preview = false) {
  return {gl,u,orient,draw};
 }
 
+// Street end of the recessed front door, in floor metres. Both maps use
+// the same point, projected at ground level with their respective cameras.
+function projectEntrance(entry, eyeX, eyeY, height, sn, cs, sp, cp, scale, cx, cy, bounds) {
+ const x=-5.26-eyeX, y=-eyeY;
+ const left=cx+(x*cs+y*sn)*scale;
+ const top=cy-((x*sn-y*cs)*sp-height*cp)*scale;
+ if(bounds){
+  const {w,h}=bounds;
+  const clearance=h<=540&&w>h?98:w<=760||h<=600?146:158;
+  entry.hidden=left<16||left>w-16||top<80||top>h-clearance||
+    (left>w-105&&Math.abs(top+20-h/2)<106);
+  if(entry.hidden)return;
+ }
+ entry.style.setProperty('--entry-x',left+'px');
+ entry.style.top=top+'px';
+}
+
 // Match the still image's orthographic camera, then move the camera and
 // reproject room coordinates together so that the buttons stay on the floor.
-async function createStudioPreview(canvas, pins) {
+async function createStudioPreview(canvas, pins, entry) {
  const {gl,u,orient,draw} = await loadStudioModel(canvas, true);
  const points = [[-5.7,8.8],[-7.85,16],[-5.85,28.45]];
  gl.clearColor(0,0,0,0);
@@ -82,6 +99,8 @@ async function createStudioPreview(canvas, pins) {
   gl.uniform3f(u.eye,-5.5,height,-18.18);
   gl.uniform2f(u.lens,2/span,2/(span*.6));
   draw(true);
+  const w=canvas.clientWidth;
+  projectEntrance(entry,-5.5,18.18,height,sn,cs,sp,cp,w/span,w/2,w*.3);
   pins.forEach((pin,i) => {
    const x=points[i][0]+5.5, y=points[i][1]-18.18;
    pin.style.left = (50 + 100*(x*cs+y*sn)/span) + '%';
@@ -97,6 +116,7 @@ async function createTour(tour) {
  const stops=[[-3.03,1.62,.21,-.052],[-1.52,11.95,.12,-.06],[-3.88,16.35,1.62,.088],[-1.16,19.35,.57,.034],[-7.35,22.85,-.58,.055]];
 
  const pins = [...tour.querySelectorAll('#pins button')];
+ const entry = $('#pins .entry-sign');
  const rooms = [...tour.querySelectorAll('#stops button')];
  const modes = [...tour.querySelectorAll('[data-view]')];
  const anchors = [[-4,6],[-7,16],[-5,27.5]];
@@ -189,10 +209,13 @@ async function createTour(tour) {
    // Fit the rotated bounds into the clear space between the view controls.
    const wide=12.4*Math.abs(cs)+37.4*Math.abs(sn);
    const tall=(37.4*Math.abs(cs)+12.4*Math.abs(sn))*Math.abs(sp)+6*cp;
-   const scale=zoom*Math.min((w-(w<500?60:125))/wide,(h-(h<520?112:192))/tall);
-   const W=2*scale/w,H=2*scale/h,top=sy+.025;
+   // Leave space for the entrance arrow above the walking controls in portrait.
+   const entrySpace=h>w?42:0;
+   const scale=zoom*Math.min((w-(w<500?60:125))/wide,(h-(h<520?112:192)-entrySpace)/tall);
+   const W=2*scale/w,H=2*scale/h,top=sy+.025+entrySpace/h;
    gl.clearColor(0,0,0,0);gl.uniform3f(u.eye,-5.65,1.65,-18.2);
    gl.uniform2f(u.lens,W,H);gl.uniform2f(u.shift,sx,top);
+   projectEntrance(entry,-5.65,18.2,1.65,sn,cs,sp,cp,scale,(1+sx)*w/2,(1-top)*h/2,{w,h});
    let lastPin;
    pins.forEach((btn,i)=>{
     const X=anchors[i][0]+5.65,Y=anchors[i][1]-18.2;

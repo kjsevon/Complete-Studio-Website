@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3240 1260" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#f3f1e9" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 0 3540 1260" font-family="Helvetica, Arial, sans-serif" text-anchor="middle" fill="#f3f1e9" role="img" aria-labelledby="title description">
 <title id="title">Complete Studio floor plan</title>
-<desc id="description">The front and garage doors lead into the main studio. Beyond the studio, The Court is open to the sky. A walkway leads to the covered yard.</desc>
+<desc id="description">The orange entrance arrow points to the front door beside the garage door. Both open into the main studio. Beyond the studio, The Court is open to the sky. A walkway leads to the covered yard.</desc>
 <defs>
   <g id="tick" stroke="#ff926b" stroke-width="3.4"><path d="M0 -13V13M-8 8L8 -8"/></g>
 </defs>
@@ -132,7 +132,10 @@
 <text transform="translate(1019 2518) rotate(-90)" y="13.6" fill="#d3d1c9" font-size="39" font-weight="400">Ceiling height 12′2″</text>
 <text transform="translate(731 3099) rotate(0)" y="8.8" fill="#f3f1e9" font-size="25" font-weight="700">SINK</text>
 <text transform="translate(756 3151) rotate(0)" y="7.3" fill="#f3f1e9" font-size="21" font-weight="700">BATHROOM</text>
-<text transform="translate(882 3361) rotate(0)" y="11.9" fill="#f3f1e9" font-size="34" font-weight="500">Front door</text>
-<text transform="translate(1130 3361) rotate(0)" y="11.9" fill="#f3f1e9" font-size="34" font-weight="500">Garage door</text>
 </g>
+<rect x="-278" y="643" width="369" height="77" rx="38.5" fill="#ff713d"/>
+<text transform="translate(-130 681.5) rotate(0)" y="15.4" fill="#151413" font-size="44" font-weight="700">ENTRANCE</text>
+<path d="M20 681.5H64M46 663.5L64 681.5L46 699.5" stroke="#151413" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text transform="translate(-37 930) rotate(0)" y="12.6" fill="#f3f1e9" font-size="36" font-weight="500">Garage door</text>
+<path d="M77 930H105" stroke="#ff926b" stroke-width="4"/>
 </svg>

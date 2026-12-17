@@ -10,10 +10,10 @@
   <link rel="preload" href="tour/anton.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="tour/jost.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=nav4">
-  <link rel="stylesheet" href="studio.css?v=court1">
+  <link rel="stylesheet" href="studio.css?v=entry1">
   <link rel="stylesheet" href="booking.css?v=book1">
-  <script src="tour/viewer.js?v=orbit1" defer></script>
-  <script src="studio.js?v=book1" defer></script>
+  <script src="tour/viewer.js?v=entry1" defer></script>
+  <script src="studio.js?v=entry1" defer></script>
   <script src="booking.js?v=book3" defer></script>
 </head>
 <body>
@@ -55,12 +55,13 @@
       </div>
       <div class="floor">
         <button class="model" data-tour="overview" aria-label="Open full 3D floor plan">
-          <img src="tour/plan.webp" width="2050" height="1230" fetchpriority="high" alt="Cutaway of Complete Studio with the photo studio on the left, The Court in the center, and the covered yard on the right">
+          <img src="tour/plan.webp" width="2050" height="1230" fetchpriority="high" alt="The entrance opens into the photo studio on the left, with The Court in the center and the covered yard on the right.">
           <canvas aria-hidden="true"></canvas>
         </button>
         <button class="marker" data-tour="0" aria-label="Enter the photo studio">01</button>
         <button class="marker" data-tour="2" aria-label="Enter The Court">02</button>
         <button class="marker" data-tour="3" aria-label="Enter the covered yard">03</button>
+        <span class="entry-sign" aria-hidden="true"><span>Entrance</span></span>
         <button class="spin round dark" hidden aria-label="Pause 3D rotation" title="Pause 3D rotation">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/><path d="M6 4v16l13-8Z"/></svg>
         </button>
@@ -228,6 +229,7 @@
     </div>
     <button class="round close" aria-label="Exit tour" autofocus><svg><use href="#x"/></svg></button>
     <div id="pins">
+      <span class="entry-sign" hidden aria-hidden="true"><span>Entrance</span></span>
       <button data-stop="0">Studio</button>
       <button data-stop="2">The Court</button>
       <button data-stop="3">Yard</button>
@@ -261,13 +263,13 @@
   <dialog id="measurements" aria-labelledby="plan-title">
     <header class="plan-header">
       <h2 id="plan-title">Floor plan</h2>
-      <a class="pill dark" href="tour/Complete-Studio-Plan.pdf?v=court1" download="Complete-Studio-Plan.pdf" aria-label="Download floor plan PDF"><svg><use href="#save"/></svg><span>Download </span>PDF</a>
+      <a class="pill dark" href="tour/Complete-Studio-Plan.pdf?v=entry1" download="Complete-Studio-Plan.pdf" aria-label="Download floor plan PDF"><svg><use href="#save"/></svg><span>Download </span>PDF</a>
       <button class="round close" aria-label="Close floor plan" autofocus><svg><use href="#x"/></svg></button>
     </header>
     <div class="plan-scroll" tabindex="0" aria-label="Scaled studio layout. Use plus or minus to zoom, then drag or use arrow keys to pan." role="region">
       <picture>
-        <source media="(orientation: landscape)" srcset="tour/floor-plan-wide.svg?v=court1">
-        <img src="tour/floor-plan.svg?v=court1" alt="Front and garage doors open into the main studio with storage, sink and bathroom. The Court is open to the sky. The walkway leads to the covered yard and side passage." draggable="false">
+        <source media="(orientation: landscape)" srcset="tour/floor-plan-wide.svg?v=entry1">
+        <img src="tour/floor-plan.svg?v=entry1" alt="The orange entrance arrow marks the front door beside the garage. Both doors open into the main studio with storage, sink and bathroom. The Court is open to the sky. The walkway leads to the covered yard and side passage." draggable="false">
       </picture>
     </div>
     <div class="plan-tools">
