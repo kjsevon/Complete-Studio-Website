@@ -57,6 +57,7 @@
     <span>© 2026 Complete Studio. Los Angeles.</span>
   </footer>
 
+  <script src="quick-buy.js"></script>
   <script type="text/javascript">
   (function () {
     function initShop() {
@@ -83,6 +84,7 @@
           moneyFormat: '%24%7B%7Bamount%7D%7D',
           options: {
             "product": {
+              "events": window.completeQuickBuy ? window.completeQuickBuy(client) : {},
               "styles": {
                 "product": {
                   "@media (min-width: 601px)": {
