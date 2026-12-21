@@ -2,6 +2,9 @@
 window.completeQuickBuy = function (client) {
   const capId = 'gid://shopify/ProductVariant/42140413722697';
 
+  const checkoutHost = 'checkout.completestudio.com';
+  const checkoutOrigins = new Set(['https://' + checkoutHost, 'https://d3h61q-sk.myshopify.com']);
+
   function afterRender(product) {
     const root = product.node;
     const cart = root?.querySelector?.('button.shopify-buy__btn');
@@ -46,9 +49,11 @@ window.completeQuickBuy = function (client) {
           lineItems: [{ variantId: capId, quantity: 1 }]
         });
         const url = new URL(checkout.webUrl);
-        if (url.origin !== 'https://d3h61q-sk.myshopify.com' || !checkout.lineItems?.length) {
+        if (!checkoutOrigins.has(url.origin) || url.username || url.password || !checkout.lineItems?.length) {
           throw new Error('Checkout unavailable');
         }
+        // Shopify can return the store's original domain. Preserve the checkout path and cart key.
+        url.hostname = checkoutHost;
         url.searchParams.set('channel', 'buy_button');
         window.addEventListener('pagehide', () => {
           buy.disabled = false;
