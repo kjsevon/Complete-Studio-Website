@@ -50,7 +50,7 @@ products.forEach(({id,name,category,images,alts,details},index)=>{
  <div class="bar">
   <div class="spec"><span class="color">Black</span>${cap?'<span>One size</span>':''}<button class="details">Details <span>+</span></button></div>
   ${cap?`<div class="price">$36 <small>USD</small></div>
-  <div class="actions"><button class="pill" id="buy">Buy Now</button><button class="add" aria-label="Add to bag" title="Add to bag">${plusBag}</button></div>`:'<div class="price">$63 <small>USD</small></div><span class="soon">Coming soon</span>'}
+  <div class="actions"><button class="pill" id="buy">Buy Now</button><button class="add" aria-label="Add to bag" title="Add to bag">${plusBag}</button></div>`:'<div class="price">$63 <small>USD</small></div><span class="soon">Sold out</span>'}
   <button class="jump" aria-label="Go to ${next.name}" title="${next.name}">${arrow}</button>
  </div>`
  $('main').append(section)
