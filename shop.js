@@ -13,14 +13,12 @@ const pad=n=>String(n).padStart(2,'0')
 const close=()=>dialog.close()
 $('.close').onclick=close
 dialog.onclick=e=>{if(e.target===dialog)close()}
-$('#product-index').onclick=()=>{
- modal('<h2>Shop index</h2>'+products.map((p,i)=>`<a class="pick" href="#${p.id}"><img src="shop-assets/${p.id}1-140.webp" alt="">${p.name}${arrow}</a>`).join(''))
- panel.querySelectorAll('a').forEach(a=>a.onclick=close)
-}
 const plusBag='<svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3M9 15h6m-3-3v6"/></svg>'
 const expand='<svg viewBox="0 0 24 24"><path d="M3 10V3h7m4 0h7v7m0 4v7h-7m-4 0H3v-7"/></svg>'
 const shrink='<svg viewBox="0 0 24 24"><path d="M10 3v7H3m18 0h-7V3m0 18v-7h7M3 14h7v7"/></svg>'
-const motion=()=>matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'
+const catalog=$('.catalog')
+const resetGallery=new Map()
+$('.all-title sup').textContent=pad(products.length)
 products.forEach(({id,name,category,images,alts,details},index)=>{
  const section=document.createElement('section')
  section.id=id
@@ -28,6 +26,23 @@ products.forEach(({id,name,category,images,alts,details},index)=>{
  const files=images.map(n=>id==='cap'&&n===0?'realm':id==='tee'&&n===9?'neck':id+n)
  const cap=id==='cap'
  const next=products[(index+1)%products.length]
+ const cover=cap?'realm':'tee1'
+ const tile=document.createElement('article')
+ tile.className='tile '+id+'-tile'
+ tile.innerHTML=`
+ <a class="open-item" href="#${id}" aria-label="View ${name}">
+   <div class="tile-picture">
+    <img class="cover" src="shop-assets/${cover}-720.webp" srcset="shop-assets/${cover}-720.webp 720w, shop-assets/${cover}-1280.webp 1280w" sizes="${cap?'90vw':'43vw'}" alt="${name}" fetchpriority="high">
+   </div>
+   <div class="tile-meta">
+     <span class="eyebrow">${category}</span>
+     <h2>${name}</h2>
+     <span class="tile-price">${cap?'$36':'$63'} <small>USD</small></span>
+   </div>
+ </a>
+ ${cap?'<button class="pill quick" aria-label="Buy Create Infinitely Cap now">Buy Now</button>':'<a class="sold" href="#tee" aria-label="View Black Heavyweight Tee, sold out">Sold out</a>'}`
+ catalog.append(tile)
+ section.hidden=true
  section.innerHTML=`
  <div class="stage">
   <div class="frame" role="group" aria-label="${name} photos">
@@ -78,7 +93,8 @@ products.forEach(({id,name,category,images,alts,details},index)=>{
  q('.prev').onclick=()=>show(current-1)
  q('.next').onclick=()=>show(current+1)
  q('.details').onclick=()=>modal(`<div class="eyebrow">${category}</div><h2>${name}</h2><p>${details}</p><button class="pill">Back to product</button>`)
- q('.jump').onclick=()=>document.getElementById(next.id).scrollIntoView({behavior:motion()})
+ q('.jump').onclick=()=>{location.hash=next.id}
+ resetGallery.set(id,()=>show(0))
  section.onkeydown=e=>{
   if(dialog.open)return
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(current+(e.key==='ArrowRight'?1:-1))}
@@ -96,9 +112,32 @@ products.forEach(({id,name,category,images,alts,details},index)=>{
   if(Math.abs(dx)>35&&Math.abs(dx)>Math.abs(dy)*1.3)show(current+(dx<0?1:-1))
   else if(Math.hypot(dx,dy)<7)toggle()
  }
- display()
 })
-if(location.hash==='#tee')$('#tee').scrollIntoView()
+let active=''
+function route(){
+ const product=products.find(item=>'#'+item.id===location.hash)
+ const previous=active
+ active=product?.id||''
+ if(dialog.open)close()
+ document.title=product?product.name+' — Complete Studio':'Shop — Complete Studio'
+ catalog.hidden=!!active
+ $('.all-title').hidden=!!active
+ $('#back').hidden=!active
+ document.body.classList.toggle('browsing',!active)
+ products.forEach(({id})=>{document.getElementById(id).hidden=id!==active})
+ if(active){
+  resetGallery.get(active)()
+  $('#back').focus({preventScroll:true})
+ }else if(previous){
+  $('.'+previous+'-tile a').focus({preventScroll:true})
+ }
+ window.scrollTo(0,0)
+}
+window.addEventListener('hashchange',route)
+window.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&active&&!dialog.open)location.hash='shop'
+})
+route()
 panel.addEventListener('click',e=>{if(e.target.textContent==='Back to product')close()})
 let price=36, available=true
 const money=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2})
@@ -145,11 +184,11 @@ async function refresh(){
  available=!!variant && variant.available!==false
  if(variant && variant.price.currencyCode==='USD' && Number.isFinite(Number(variant.price.amount))){
  price=Number(variant.price.amount)
- $('#cap .price').innerHTML=money(price)+' <small>USD</small>'
+ $('#cap .price').innerHTML=$('.cap-tile .tile-price').innerHTML=money(price)+' <small>USD</small>'
  }
  if(!available){
- $('#buy').disabled=$('.add').disabled=true
- $('#buy').textContent='Unavailable'
+ $('#buy').disabled=$('.quick').disabled=$('.add').disabled=true
+ $('#buy').textContent=$('.quick').textContent='Unavailable'
  }
  if(panel.querySelector('h2')?.textContent==='Shopping bag')bag()
  }catch{console.warn('Shopify will verify stock at checkout.')}
@@ -176,6 +215,7 @@ async function checkout(quantity,btn){
  }finally{btn.textContent=original;pending=false}
 }
 $('#buy').onclick=()=>checkout(1,$('#buy'))
+$('.quick').onclick=()=>checkout(1,$('.quick'))
 if(location.pathname==='/shop'&&new URLSearchParams(location.search).get('buy')==='cap'){
  const shortcut=new URL(location.href);shortcut.searchParams.delete('buy');history.replaceState(history.state,'',shortcut.href)
  $('#buy').click()
