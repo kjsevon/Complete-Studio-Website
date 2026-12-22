@@ -13,8 +13,8 @@ const pad=n=>String(n).padStart(2,'0')
 const close=()=>dialog.close()
 $('.close').onclick=close
 dialog.onclick=e=>{if(e.target===dialog)close()}
-$('#menu').onclick=()=>{
- modal('<h2>Shop index</h2>'+products.map((p,i)=>`<a class="pick" href="#${p.id}"><img src="shop-assets/${p.id}1-140.webp" alt="">${p.name}${arrow}</a>`).join('')+'<nav>'+['Experiences','Studio','Community'].map(n=>'<a href="https://completestudio.com/'+n.toLowerCase()+'">'+n+'</a>').join('')+'</nav>')
+$('#product-index').onclick=()=>{
+ modal('<h2>Shop index</h2>'+products.map((p,i)=>`<a class="pick" href="#${p.id}"><img src="shop-assets/${p.id}1-140.webp" alt="">${p.name}${arrow}</a>`).join(''))
  panel.querySelectorAll('a').forEach(a=>a.onclick=close)
 }
 const plusBag='<svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7Zm4 2V6a4 4 0 0 1 8 0v3M9 15h6m-3-3v6"/></svg>'

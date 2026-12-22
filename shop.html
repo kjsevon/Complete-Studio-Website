@@ -1,22 +1,36 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="canonical" href="https://completestudio.com/shop">
 <title>Complete Studio — Shop</title>
-<link rel="stylesheet" href="shop.css?v=black63">
-<header>
-<button id="menu" aria-label="Open navigation and shop index"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="index-label">Index</span><span class="menu-label">Menu</span></button>
-<nav class="primary" aria-label="Main navigation">
-<a href="https://completestudio.com/experiences">Experiences</a><a href="https://completestudio.com/studio">Studio</a>
-<a class="home" href="https://completestudio.com/"><img src="logos/Complete_logo.svg" alt="Complete" width="106" height="48"></a>
-<a href="#cap" aria-current="page">Shop</a><a href="https://completestudio.com/community">Community</a>
-</nav>
-<button id="bag" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7Zm4 3V6a4 4 0 0 1 8 0v4"/></svg><span id="count">(0)</span></button>
-</header>
+<link rel="preload" href="tour/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="navigation.css?v=pill1">
+<link rel="stylesheet" href="shop.css?v=pill1">
+</head>
+<body>
+  <nav id="nav-pill" aria-label="Main navigation">
+    <div class="nav-links nav-left" id="nav-left">
+      <a href="/experiences">Experiences</a>
+      <a href="/studio">Studio</a>
+    </div>
+    <a href="/" class="nav-logo" id="nav-logo">
+      <img src="logos/Complete_logo.svg" alt="Complete" />
+    </a>
+    <div class="nav-links nav-right" id="nav-right">
+      <a href="/shop" aria-current="page">Shop</a>
+      <a href="/community">Community</a>
+    </div>
+  </nav>
+  <div class="shop-tools" role="group" aria-label="Shop controls">
+    <button id="product-index" aria-label="Open product index" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span class="index-label">Index</span></button>
+    <button id="bag" aria-haspopup="dialog" aria-label="Shopping bag"><svg viewBox="0 0 24 24"><path d="M4 7h16l1 15H3L4 7Zm4 3V6a4 4 0 0 1 8 0v4"/></svg><span id="count">(0)</span></button>
+  </div>
 <main></main>
 <noscript>Enable JavaScript to browse the shop and check out with Shopify.</noscript>
 <dialog aria-label="Shop"><button class="close" aria-label="Close">×</button><div id="panel"></div></dialog>
 <script src="shop-assets/framing.js?v=black63"></script>
-<script src="shop.js?v=black63"></script>
+<script src="shop.js?v=pill1"></script>
+</body>
 </html>
